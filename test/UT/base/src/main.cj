@@ -1,4 +1,7 @@
 package genexTest
+import std.unittest.*
+import std.unittest.testmacro.*
+
 import genex.compiler.lex.*
 import genex.utile.{ RcgRandom,cBase64,TextRange,string2U32string,u32string2String,U32string,initU32str }
 import std.collection.{ ArrayList }
@@ -8,7 +11,8 @@ import genex.run_time.{ GenexR }
 import genex.run_time.type_ptr.{TypePtr }
 
 
-main(): Int64 {
+@Test
+func TestCall(): Int64 {
     // 将GenexC编译为字节码
     let gc:GenexC = GenexC("([a-z];){1}{3}____<rand>");
     // 判断是否存在错误
@@ -26,5 +30,10 @@ main(): Int64 {
         // 输出结果
         println(u32string2String(gr.generate()))
     }
+    return 0
+}
+
+main(): Int64 {
+    TestCall()
     return 0
 }

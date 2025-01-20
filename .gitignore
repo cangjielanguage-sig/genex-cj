@@ -33,3 +33,5 @@ private/
 output/
 *.gcno
 *.gcda
+### 仓颉宏相关 ###
+*.macrocall

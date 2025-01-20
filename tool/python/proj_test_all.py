@@ -132,7 +132,9 @@ else:
 # 测试项目
 def test_target_proj(path):
     log.output(lang_data[9] + " {")
+    projpath.execute_bat_if_exists(f"{path}\\initDependency.bat")
     result = projcjpm.cjpm_test_proj(path)
+    projpath.execute_bat_if_exists(f"{path}\\clearDependency.bat")
     if result["returncode"] == 0:
         log.output(result["stdout"],head=False)
         retv = True

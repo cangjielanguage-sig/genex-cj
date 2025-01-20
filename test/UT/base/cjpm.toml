@@ -1,9 +1,10 @@
 [dependencies]
+genex = { path = "../../../", version = "1.0.0" }
 
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "-Woff unused --debug-macro -g -O0"
+  compile-option = "--import-path ../../../target/release/genex -Woff unused --debug-macro -g -O0"
   description = "Genex Test"
   link-option = ""
   name = "genexTest"
