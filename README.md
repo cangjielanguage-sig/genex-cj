@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.57.3-yellow" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-blue" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-General-8A2BE2" style="display: inline-block;" />
 </p>
