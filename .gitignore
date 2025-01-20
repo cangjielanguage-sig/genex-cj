@@ -19,8 +19,8 @@ __pycache__/
 ### 编译内容 ###
 target/
 build/
-### 工具 ###
-tool/
+### 私有空间 ###
+private/
 
 ### Git ###
 .git/
@@ -28,3 +28,8 @@ tool/
 
 ### 其它 ###
 .cache/
+
+### 仓颉 cjcov ###
+output/
+*.gcno
+*.gcda

@@ -1,0 +1,19 @@
+[Genex 编译工具] v1.0
+
+    -lang ""
+        @brief 指定程序的输出语言，例如：en、zh-cn。
+        @note  留空则为英文模式。
+
+    -jp (true/false, t/f, y/n, 1/0)
+        @brief 指定当主库已经编译过时，是否跳过编译。
+        @note  留空则控制台等待用户输入。
+
+    -sel number
+        @brief 指定在选择测试用例时默认选中的项。
+        @note  留空则控制台等待用户输入。
+
+    --help
+        @brief 输出帮助信息，并忽略除语言配置外的其它配置信息。
+
+    --nsty
+        @brief 控制台输出时不携带样式代码

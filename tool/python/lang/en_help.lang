@@ -1,0 +1,19 @@
+[Genex build tool] v1.0
+
+    -lang ""
+        @brief Specify the output language of the program, e.g., en, zh-cn.
+        @note  Leave empty for English mode.
+
+    -jp (true/false, t/f, y/n, 1/0)
+        @brief Specify whether to skip compilation if the main library has already been compiled.
+        @note  Leave empty to prompt user input from the console.
+
+    -sel number
+        @brief Specify the default selected item when choosing test cases.
+        @note  Leave empty to prompt user input from the console.
+
+    --help
+        @brief Output help information and ignore configuration settings except for language.
+
+    --nsty
+        @brief Console output does not carry style code

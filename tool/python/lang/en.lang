@@ -1,0 +1,21 @@
+Cleaning
+Delete exe
+Delete dll
+Initialization completed.
+Compiling
+"*" has been compiled. Do you want to recompile?
+Skip compilation "*".
+Project compilation failed!
+"*" compilation completed.
+Test
+Test List
+No items to test!
+Please select (Num): 
+Invalid selection option!
+Selected: 
+Test failed!
+Test completed.
+Copy files to "*"
+Copy exe: 
+Copy dll: 
+Files copy completed.
