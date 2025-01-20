@@ -1,0 +1,30 @@
+### MacOS 系统文件 ###
+.DS_Store
+### Windows 系统文件 ###
+Thumbs.db
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### Python ###
+__pycache__/
+*.pyc
+
+### 编译内容 ###
+target/
+build/
+### 工具 ###
+tool/
+
+### Git ###
+.git/
+.gitee/
+
+### 其它 ###
+.cache/
