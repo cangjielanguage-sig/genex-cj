@@ -20,35 +20,12 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.type_ptr
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.global.{ CmdBase }
 
-public enum PType{
-    | P_U32string
-    | P_TextRange
-
-    public const static func e2Num(tk:PType):UInt8{
-        return match (tk) {
-            case P_U32string => 0u8
-            case _ => 1u8
-        }
-    }
-    public const static func num2e(num:UInt8):PType{
-        return match (num) {
-            case 0u8 => P_U32string
-            case _ => P_TextRange
-        }
-    }
-    public operator func ==(right:PType):Bool{
-        return e2Num(this) == e2Num(right);
-    }
+public func cmdStkMergeS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+    //记录起始点尺寸
+    rtPrm.lstMergeStartIdx.add(rtPrm.stack.size);
+    return 1;
 }
-
-public class TypePtr
-{
-    public let ptype:PType;// 0(U32string) 1(textRange)
-    public let ptr:Any;
-    public init(typev:PType,ptrv:Any){
-        this.ptype = typev;
-        this.ptr = ptrv;
-    }
-};

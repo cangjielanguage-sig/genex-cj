@@ -39,7 +39,7 @@ public func createBlr(psobj:ASTParam):Option<Expression>{
                 //出现空语句，意味着底层构建出现错误
                 continue;
             }
-            eTmp.mExpressions.append(tmp.getOrThrow());
+            eTmp.mExpressions.add(tmp.getOrThrow());
         }
         if(eTmp.mExpressions.size == 0){
             //错误 () 不能留空

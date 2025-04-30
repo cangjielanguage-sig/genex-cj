@@ -318,7 +318,7 @@ public class Lexer{
 
     private func pushNewToken(v:Token){
         this.sigChar = false;
-        this.tks.append(v);
+        this.tks.add(v);
     }
 
     public func getTokens():Array<Token>{
@@ -346,7 +346,7 @@ public class Lexer{
             if(this.isSymbolToken(retv)){
                 var nowtoken:Token = Token();
                 nowtoken.pos = pos;
-                nowtoken.str.append(nowct.getOrThrow());
+                nowtoken.str.add(nowct.getOrThrow());
                 nowtoken.tkType = TokenType.num2e(retv.getOrThrow());
                 this.pushNewToken(nowtoken);
                 // *普通特殊符号直接输出
@@ -376,13 +376,13 @@ public class Lexer{
                 if(nowct.getOrThrow() < 48u32/*'0'*/ || nowct.getOrThrow() > 57u32/*'9'*/){
                     this.isNum = false
                 }
-                this.cache.append(nowct.getOrThrow());
+                this.cache.add(nowct.getOrThrow());
             }
         }else if(this.state == LexInputState.Escape){
             let tmp:Option<Char32> = getEscapeStr(nowct.getOrThrow());
             if(!tmp.isNone()){
                 // *普通转义字符
-                this.cache.append(tmp.getOrThrow());
+                this.cache.add(tmp.getOrThrow());
             }else{
                 let tk:Option<UInt8> = getEscapeToken(nowct.getOrThrow());
                 if(!tk.isNone()){
@@ -390,7 +390,7 @@ public class Lexer{
                         if(this.cache.size != 0){
                             var nowtoken:Token = Token();
                             nowtoken.pos = pos;
-                            nowtoken.str.appendAll(this.cache);
+                            nowtoken.str.add(all:this.cache);
                             if(this.isNum){
                                 nowtoken.tkType = TokenType.GE_NUM;
                             }else{
@@ -406,7 +406,7 @@ public class Lexer{
                         }
                         var nowtoken:Token = Token();
                         nowtoken.pos = pos;
-                        nowtoken.str.append(nowct.getOrThrow());
+                        nowtoken.str.add(nowct.getOrThrow());
                         nowtoken.tkType = TokenType.num2e(tk.getOrThrow());
                         this.pushNewToken(nowtoken);
                         // *普通特殊符号直接输出
@@ -414,8 +414,8 @@ public class Lexer{
                         return;
                     }else{
                         // 转义字符做普通字符串处理
-                        this.cache.append(0x5Cu32/*'\\'*/);
-                        this.cache.append(nowct.getOrThrow());
+                        this.cache.add(0x5Cu32/*'\\'*/);
+                        this.cache.add(nowct.getOrThrow());
                     }
                 }
             }
@@ -423,14 +423,14 @@ public class Lexer{
         }else if(this.state == LexInputState.Escape16){
             if(this.cache16.size == 0 && nowct == 0x78/*'x'*/){
                 if(nextct.isNone() || !isHexChar(nextct.getOrThrow())/*'\0'*/){
-                    this.cache.append(0x0/*'\0'*/);
+                    this.cache.add(0x0/*'\0'*/);
                     this.state = LexInputState.Literal;
                 }
             }else{
                 this.escNum++;
                 this.cache16 += String([Rune(nowct.getOrThrow())]);
                 if(nextct.isNone() || !isHexChar(nextct.getOrThrow())/*'\0'*/ || this.escNum == 8/*0xFFFFFFFF最大值*/){
-                    this.cache.append(UInt32(parse16(this.cache16).getOrThrow()));
+                    this.cache.add(UInt32(parse16(this.cache16).getOrThrow()));
                     this.state = LexInputState.Literal;
                 }
             }
@@ -464,7 +464,7 @@ public class Lexer{
                         this.pushNewToken(nowtoken);
                     }
                     nowtoken.str.clear()
-                    nowtoken.str.append(this.cache[this.cache.size - 1]);
+                    nowtoken.str.add(this.cache[this.cache.size - 1]);
                     this.pushNewToken(nowtoken);
                 }else{
                     this.pushNewToken(nowtoken);

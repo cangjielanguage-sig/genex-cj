@@ -33,4 +33,4 @@ public const C_CHAR_MAX:UInt32 = 0x10FFFF;
 //  compile-option = "--cfg \"PLATFORM_BIT=32\""
 // 支持的值包括 32 和 64
 
-public type VMrun_timeRANGE = Int64
+public type VMruntimeRANGE = Int64

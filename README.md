@@ -66,7 +66,7 @@
  │  │  └─semantics/ ----------------------------#
  │  ├─config/ ----------------------------------#
  │  ├─global/ ----------------------------------#
- │  ├─run_time/ --------------------------------# Genex 运行时
+ │  ├─runtime/ --------------------------------# Genex 运行时
  │  └─utile/ -----------------------------------#
  └─test/ ---------------------------------------# 测试相关源码
 ```
@@ -197,7 +197,7 @@
 
     ```cangjie
     import genex.compiler.{ GenexC }
-	import genex.run_time.{ GenexR }
+	import genex.runtime.{ GenexR }
 	import genex.utile.{ u32string2String }
 	// 或者全量引入也可
     ```

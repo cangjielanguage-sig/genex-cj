@@ -76,11 +76,11 @@ func byteArrToUnicode(data: Array<Byte>): U32string {
     let result:U32string = initU32str();
     for(i in 0..data.size:4){
         if(ENDIAN == 2/* 大端序 保留 */){
-            result.append(
+            result.add(
                 UInt32(data[i]) << 24 | UInt32(data[i + 1]) << 16 | UInt32(data[i + 2]) << 8 | UInt32(data[i + 3])
             );
         }else{//小端序->转大端序
-            result.append(
+            result.add(
                 UInt32(data[i]) | UInt32(data[i + 1]) << 8 | UInt32(data[i + 2]) << 16 | UInt32(data[i + 3]) << 24
             );
         }
@@ -245,7 +245,7 @@ public class CmdCall <: CmdBase{
         super(VM_CMD.CMD_CALL)
         let tmpArr:ArrayList<U32string> = ArrayList<U32string>()
         for(e in trg){
-            tmpArr.append(e.clone())
+            tmpArr.add(e.clone())
         }
         this.data = tmpArr.toArray()
     }
@@ -255,8 +255,8 @@ public class CmdCall <: CmdBase{
     public func convert2str():String{
         let tmp:U32string = initU32str();
         for (element in this.data) {
-            tmp.appendAll(element)
-            tmp.append(0x2C/*','*/)
+            tmp.add(all:element)
+            tmp.add(0x2C/*','*/)
         }
         return this.getType2Str() + "~" + cBase64.encode(unicodeToByteArr(tmp)) + "~";
     }
@@ -274,16 +274,16 @@ public class CmdManager{
         this.vCmd[idx] = cmd;
     }
     public func insert(idx:Int64,cmd:CmdBase){
-        this.vCmd.insert(idx, cmd)
+        this.vCmd.add(cmd,at:idx)
     }
     public func append(cmd:CmdBase){
-        this.vCmd.append(cmd);
+        this.vCmd.add(cmd);
     }
     public func pop(){
-        this.vCmd.remove(this.vCmd.size - 1);
+        this.vCmd.remove(at:this.vCmd.size - 1);
     }
     public func remove(idx:Int64){
-        this.vCmd.remove(idx);
+        this.vCmd.remove(at:idx);
     }
     public func clear(){
         this.vCmd.clear()
@@ -314,7 +314,7 @@ public class CmdManager{
         data = CmdManager.decompression(data);
         list = ArrayList<String>(data.split('~'));//分割文本
         if(list[list.size - 1] == ""){
-            list.remove(list.size - 1);
+            list.remove(at:list.size - 1);
         }
 
         let len:Int64 = list.size;
@@ -329,7 +329,7 @@ public class CmdManager{
                 cmdType == VM_CMD.CMD_STK_MERGE_E ||
                 cmdType == VM_CMD.CMD_GENERATE
             ){
-                vCmd.append(CmdBase(cmdType));
+                vCmd.add(CmdBase(cmdType));
             }else if(
                 cmdType == VM_CMD.CMD_PUSH_STR
             ){
@@ -337,10 +337,10 @@ public class CmdManager{
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
                     let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,4);
                     if(!cacptr.isNone()){
-                        vCmd.append(CmdPushStr(byteArrToUnicode(cacptr.getOrThrow())));
+                        vCmd.add(CmdPushStr(byteArrToUnicode(cacptr.getOrThrow())));
                     }
                 }else{
-                    vCmd.append(CmdPushStr(byteArrToUnicode(data0)));
+                    vCmd.add(CmdPushStr(byteArrToUnicode(data0)));
                 }
                 i++;
             }else if(
@@ -352,12 +352,12 @@ public class CmdManager{
                     if(!cacptr.isNone()){
                         let tmpObj = TextRange();
                         tmpObj.str2range(byteArrToUnicode(cacptr.getOrThrow()));
-                        vCmd.append(CmdPushRange(tmpObj));
+                        vCmd.add(CmdPushRange(tmpObj));
                     }
                 }else{
                     let tmpObj = TextRange();
                     tmpObj.str2range(byteArrToUnicode(data0));
-                    vCmd.append(CmdPushRange(tmpObj));
+                    vCmd.add(CmdPushRange(tmpObj));
                 }
                 i++;
             }else if(
@@ -373,10 +373,10 @@ public class CmdManager{
                         let value1 = UInt32(byteArrToUInt64(cacptr0.getOrThrow()));
                         let value2 = UInt32(byteArrToUInt64(cacptr1.getOrThrow()))
                         let tmp:CmdGnS = CmdGnS(value1,value2)
-                        vCmd.append(tmp);
+                        vCmd.add(tmp);
                     }
                 }else{
-                    vCmd.append(CmdGnS(UInt32(byteArrToUInt64(data0)),UInt32(byteArrToUInt64(data1))));
+                    vCmd.add(CmdGnS(UInt32(byteArrToUInt64(data0)),UInt32(byteArrToUInt64(data1))));
                 }
                 i+=2;
             }else if(
@@ -386,10 +386,10 @@ public class CmdManager{
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
                     let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,8);
                     if(!cacptr.isNone()){
-                        vCmd.append(CmdJump(byteArrToUInt64(cacptr.getOrThrow())));
+                        vCmd.add(CmdJump(byteArrToUInt64(cacptr.getOrThrow())));
                     }
                 }else{
-                    vCmd.append(CmdJump(byteArrToUInt64(data0)));
+                    vCmd.add(CmdJump(byteArrToUInt64(data0)));
                 }
                 i++;
             }else if(
@@ -399,10 +399,10 @@ public class CmdManager{
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
                     let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,8);
                     if(!cacptr.isNone()){
-                        vCmd.append(CmdJpR(byteArrToUInt64(cacptr.getOrThrow())));
+                        vCmd.add(CmdJpR(byteArrToUInt64(cacptr.getOrThrow())));
                     }
                 }else{
-                    vCmd.append(CmdJpR(byteArrToUInt64(data0)));
+                    vCmd.add(CmdJpR(byteArrToUInt64(data0)));
                 }
                 i++;
             }else if(
@@ -418,10 +418,10 @@ public class CmdManager{
                     let cacptr2:Option<Array<Byte>> = reversalWordOrder(data2,8);
                     let cacptr3:Option<Array<Byte>> = reversalWordOrder(data3,8);
                     if(!cacptr0.isNone() && !cacptr1.isNone() && !cacptr2.isNone() && !cacptr3.isNone()){
-                        vCmd.append(CmdJpGN(byteArrToUInt64(cacptr0.getOrThrow()),byteArrToUInt64(cacptr1.getOrThrow()),byteArrToUInt64(cacptr2.getOrThrow()),byteArrToUInt64(cacptr3.getOrThrow())));
+                        vCmd.add(CmdJpGN(byteArrToUInt64(cacptr0.getOrThrow()),byteArrToUInt64(cacptr1.getOrThrow()),byteArrToUInt64(cacptr2.getOrThrow()),byteArrToUInt64(cacptr3.getOrThrow())));
                     }
                 }else{
-                    vCmd.append(CmdJpGN(byteArrToUInt64(data0),byteArrToUInt64(data1),byteArrToUInt64(data2),byteArrToUInt64(data3)));
+                    vCmd.add(CmdJpGN(byteArrToUInt64(data0),byteArrToUInt64(data1),byteArrToUInt64(data2),byteArrToUInt64(data3)));
                 }
                 i+=4;
             }else if(
@@ -431,10 +431,10 @@ public class CmdManager{
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
                     let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,4);
                     if(!cacptr.isNone()){
-                        vCmd.append(CmdCall(split(byteArrToUnicode(cacptr.getOrThrow()),0x2C/*','*/)));
+                        vCmd.add(CmdCall(split(byteArrToUnicode(cacptr.getOrThrow()),0x2C/*','*/)));
                     }
                 }else{
-                    vCmd.append(CmdCall(split(byteArrToUnicode(data0),0x2C/*','*/)));
+                    vCmd.add(CmdCall(split(byteArrToUnicode(data0),0x2C/*','*/)));
                 }
                 i++;
             }
@@ -452,12 +452,12 @@ public class CmdManager{
         for(i in (dataTmp.size - 1)..0:-1){
             if(dataTmp[i] == r'=' && i + 1 < dataTmp.size && dataTmp[i+1] == r'+'){
                 dataTmp.remove(i..i+2);
-                dataTmp.insert(i, r'*')
+                dataTmp.add(r'*', at:i)
                 isET = 2;
                 jumpO = true;
             }else if(dataTmp[i] == r'=' && i + 1 < dataTmp.size && dataTmp[i+1] == r'~'){
                 dataTmp.remove(i..i+2);
-                dataTmp.insert(i, r'+')
+                dataTmp.add(r'+', at:i)
                 isET = 1;
                 jumpO = true;
             }else{
@@ -479,7 +479,7 @@ public class CmdManager{
                                     }
                                 )
                             )
-                            dataTmp.insertAll(i + 1,tmp.toRuneArray())
+                            dataTmp.add(all:tmp.toRuneArray(),at:i + 1)
                         }
                     }
                     lastChar = dataTmp[i];
@@ -505,11 +505,11 @@ public class CmdManager{
         let dataTmp:ArrayList<Rune> = ArrayList<Rune>(data.toRuneArray());
         for(i in (dataTmp.size - 1)..0:-1){
             if(dataTmp[i] == r'+'){
-                dataTmp.remove(i)
-                dataTmp.insertAll(i,[r'=',r'~'])
+                dataTmp.remove(at:i)
+                dataTmp.add(at:i,all:[r'=',r'~'])
             }else if(dataTmp[i] == r'*'){
-                dataTmp.remove(i)
-                dataTmp.insertAll(i,[r'=',r'=',r'~'])
+                dataTmp.remove(at:i)
+                dataTmp.add(at:i,all:[r'=',r'=',r'~'])
             }else if(dataTmp[i] == r';'){
                 dec = true;
                 postfix = "=~";
@@ -526,7 +526,7 @@ public class CmdManager{
                     let rnum:Int64 = Int64.parse(num) - 1;
                     let rstr:String = String(Array<Rune>(rnum,repeat:dataTmp[i - 1]));
                     dataTmp.remove(i..(i + count + 1))
-                    dataTmp.insertAll(i, (rstr + postfix).toRuneArray())
+                    dataTmp.add(at:i, all:(rstr + postfix).toRuneArray())
                     dec = false;postfix = "";
                     count = 0;
                     num = "";

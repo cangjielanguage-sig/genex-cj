@@ -20,12 +20,12 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.config.{ VMrun_timeRANGE }
-import genex.run_time.param.{ run_timeParam }
+package genex.runtime.execute
+import genex.config.{ VMruntimeRANGE }
+import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase,VM_CMD }
 
-public func execute(rtPrm:run_timeParam,ncmd:CmdBase){
+public func execute(rtPrm:runtimeParam,ncmd:CmdBase){
     match (ncmd.cmdType){
         case VM_CMD.CMD_PUSH_STR => {=>
             rtPrm.i += cmdPushStr(rtPrm,ncmd);
@@ -64,8 +64,8 @@ public func execute(rtPrm:run_timeParam,ncmd:CmdBase){
     }()
 }
 
-public func exeRun(rtPrm:run_timeParam){
-    let len:VMrun_timeRANGE = rtPrm.cmd.len();
+public func exeRun(rtPrm:runtimeParam){
+    let len:VMruntimeRANGE = rtPrm.cmd.len();
     while(rtPrm.i < len && !rtPrm.m_fatalError){
         execute(rtPrm,rtPrm.cmd.get(rtPrm.i));
     }

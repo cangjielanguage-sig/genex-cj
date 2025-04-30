@@ -57,15 +57,15 @@ func getRangeExclude(lv:pair,rv:pair):Array<pair>{
     if(lv[0] >= rv[0]){
         if(lv[1] > rv[1]){
             tmp.clear()
-            tmp.append((rv[1] + 1, lv[1]))
+            tmp.add((rv[1] + 1, lv[1]))
         }else if(lv[1] <= rv[1]){
             tmp.clear()
         }
     }else if(lv[0] < rv[0]){
         tmp.clear()
-        tmp.append((lv[0], rv[0] - 1))
+        tmp.add((lv[0], rv[0] - 1))
         if(lv[1] > rv[1]){
-            tmp.append((rv[1] + 1, lv[1]))
+            tmp.add((rv[1] + 1, lv[1]))
         }
     }
     return tmp.toArray()
@@ -81,18 +81,18 @@ func bubbleSortAndStr2Arr(a:U32string):ArrayList<pair>{
                 a[j-1] = a[j]
                 a[j] = tem
             }else if(a[j] == a[j - 1]){
-                a.remove(j)
+                a.remove(at:j)
                 n--
             }
         }
         //上面完成一次排序,此处插入一个范围
-        rangeTmp.append((a[i],a[i]))
+        rangeTmp.add((a[i],a[i]))
         len++
         if(i > 0 && rangeTmp[len - 2][1] + 1 == rangeTmp[len - 1][0]){
             //合并前后项
             rangeTmp[len - 2] = getRangeMerge(rangeTmp[len - 2],rangeTmp[len - 1])
             //移除当前项
-            rangeTmp.remove(rangeTmp.size - 1)
+            rangeTmp.remove(at:rangeTmp.size - 1)
             len--
         }
     }
@@ -105,13 +105,13 @@ public class TextRange{
 
     //默认构造函数默认为全域
     public init() {
-        range = ArrayList<pair>((0u32,C_CHAR_MAX))
+        range = ArrayList<pair>([(0u32,C_CHAR_MAX)])
     }
     public init(startv:Char32,endv:Char32) {
-        range = ArrayList<pair>((startv,endv))
+        range = ArrayList<pair>([(startv,endv)])
     }
     public init(endv:Char32) {
-        range = ArrayList<pair>((0u32,endv))
+        range = ArrayList<pair>([(0u32,endv)])
     }
     public init(str:U32string) {
         let tmpStr:U32string = str.clone()
@@ -158,10 +158,10 @@ public class TextRange{
     public func range2str():U32string{
         let tmp:U32string = initU32str()
         for (e in range) {
-            tmp.append(e[0])
-            tmp.append(0x2C/*','*/)
-            tmp.append(e[1])
-            tmp.append(0x2C/*','*/)
+            tmp.add(e[0])
+            tmp.add(0x2C/*','*/)
+            tmp.add(e[1])
+            tmp.add(0x2C/*','*/)
         }
         return tmp
     }
@@ -173,7 +173,7 @@ public class TextRange{
         vdata = ArrayList<U32string>(split(data,0x2C/*','*/))
         if(vdata.size % 2 == 0){
             for (i in 0..vdata.size : 2) {
-                this.range.append(
+                this.range.add(
                     (
                         vdata[i][0],
                         vdata[i+1][0]
@@ -209,38 +209,38 @@ public class TextRange{
             if(lidx < lLen && ridx < rLen){
                 if(this.range[li][0] < rhs.range[ri][0]){
                     //范围左值小
-                    rangeTmp.append(this.range[li])
+                    rangeTmp.add(this.range[li])
                     tmpLen++
                     lidx++
                 }else if(this.range[li][0] > rhs.range[ri][0]){
                     //范围右值小
-                    rangeTmp.append(rhs.range[ri])
+                    rangeTmp.add(rhs.range[ri])
                     tmpLen++
                     ridx++
                 }else{
                     //范围起始一样时
                     if(this.range[li][1] < rhs.range[ri][1]){
                         //左值结束小
-                        rangeTmp.append(rhs.range[ri])
+                        rangeTmp.add(rhs.range[ri])
                         tmpLen++
                     }else if(this.range[li][1] > rhs.range[ri][1]){
                         //右值结束小
-                        rangeTmp.append(this.range[li])
+                        rangeTmp.add(this.range[li])
                         tmpLen++
                     }else{
                         //范围完全一致
-                        rangeTmp.append(this.range[li])
+                        rangeTmp.add(this.range[li])
                         tmpLen++//随便存左值右值都行
                     }
                     lidx++
                     ridx++
                 }
             }else if(lidx < lLen){
-                rangeTmp.append(this.range[li])
+                rangeTmp.add(this.range[li])
                 tmpLen++
                 lidx++
             }else if(ridx < rLen){
-                rangeTmp.append(rhs.range[ri])
+                rangeTmp.add(rhs.range[ri])
                 tmpLen++
                 ridx++
             }else{
@@ -253,7 +253,7 @@ public class TextRange{
                 //合并前后项
                 rangeTmp[tmpLen - 2] = getRangeMerge(rangeTmp[tmpLen - 2],rangeTmp[tmpLen - 1])
                 //移除当前项
-                rangeTmp.remove(rangeTmp.size - 1)
+                rangeTmp.remove(at:rangeTmp.size - 1)
                 tmpLen--
             }
         }
@@ -272,8 +272,8 @@ public class TextRange{
                 ridx++//右值取后续值
             }else if(state == 0/*有相交则进行减运算*/){
                 let sub:Array<pair> = getRangeExclude(rangeTmp[lidx],rhs.range[ridx])
-                rangeTmp.remove(lidx)
-                rangeTmp.insertAll(lidx,sub)
+                rangeTmp.remove(at:lidx)
+                rangeTmp.add(all:sub,at:lidx)
                 tmpLen = tmpLen - 1 + sub.size
                 //上面将减的结果置回结果集
                 lidx = lidx - 1 + sub.size
@@ -313,7 +313,7 @@ public class TextRange{
         var nowStart:Char32 = 0x0
         for (it in this.range) {
             if(nowStart != it[0]){
-                rangeTmp.append((nowStart,it[0] - 1))
+                rangeTmp.add((nowStart,it[0] - 1))
                 if(it[1] + 1 <= C_CHAR_MAX){
                     nowStart = it[1] + 1
                 }else{
@@ -325,7 +325,7 @@ public class TextRange{
             }
         }
         if(nowStart <= C_CHAR_MAX){
-            rangeTmp.append((nowStart,C_CHAR_MAX))
+            rangeTmp.add((nowStart,C_CHAR_MAX))
         }
         return TextRange(rangeTmp)
     }

@@ -41,13 +41,13 @@ public func split(str:U32string,delimiter:Char32):Array<U32string>{
     for(element in str){
         if(element == delimiter){
             end = idx;
-            vec.append(str.slice(start..end))
+            vec.add(str.slice(start..end))
             start = idx + 1;
         }
         idx++
     }
     if(start < str.size){
-        vec.append(str.slice(start..str.size))
+        vec.add(str.slice(start..str.size))
     }
     return vec.toArray();
 }
@@ -61,7 +61,7 @@ public func u32string2String(str:U32string):String{
 public func string2U32string(str:String):U32string{
     let tmp:U32string = initU32str();
     for(e in str.toRuneArray()){
-        tmp.append(UInt32(e));
+        tmp.add(UInt32(e));
     }
     return tmp;
 }

@@ -20,13 +20,12 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
-import genex.run_time.type_ptr.{ TypePtr,PType }
-import genex.global.{ CmdBase,CmdPushRange }
-import genex.utile.{ TextRange }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.runtime.type_ptr.{ TypePtr,PType }
+import genex.global.{ CmdBase,CmdPushStr }
 
-public func cmdPushRange(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
-    rtPrm.stack.append(TypePtr(PType.P_TextRange,TextRange((ncmd as CmdPushRange).getOrThrow().data)));
+public func cmdPushStr(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+    rtPrm.stack.add(TypePtr(PType.P_U32string,(ncmd as CmdPushStr).getOrThrow().data));
     return 1;
 }

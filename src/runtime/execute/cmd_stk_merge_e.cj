@@ -20,31 +20,31 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
-import genex.run_time.type_ptr.{ TypePtr,PType }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase }
 import genex.utile.{ U32string,initU32str }
 
-public func cmdStkMergeE(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
+public func cmdStkMergeE(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     if(rtPrm.lstMergeStartIdx.size > 0 && rtPrm.stack.size > rtPrm.lstMergeStartIdx[rtPrm.lstMergeStartIdx.size - 1]){
         let step:Int64 = rtPrm.stack.size - rtPrm.lstMergeStartIdx[rtPrm.lstMergeStartIdx.size - 1];
-        rtPrm.lstMergeStartIdx.remove(rtPrm.lstMergeStartIdx.size - 1);
+        rtPrm.lstMergeStartIdx.remove(at:rtPrm.lstMergeStartIdx.size - 1);
 
         var tmp:U32string = initU32str();
         for(i in 0..step){
             if(rtPrm.stack.size > 0){
-                let tPtr:TypePtr = rtPrm.stack[rtPrm.stack.size - 1];rtPrm.stack.remove(rtPrm.stack.size - 1);
+                let tPtr:TypePtr = rtPrm.stack[rtPrm.stack.size - 1];rtPrm.stack.remove(at:rtPrm.stack.size - 1);
                 let strPtr:U32string = (tPtr.ptr as U32string).getOrThrow();
                 //一定是字符串类型
-                strPtr.appendAll(tmp);
+                strPtr.add(all:tmp);
                 tmp = strPtr;
             }
         }
-        rtPrm.stack.append(TypePtr(PType.P_U32string,tmp));//新生成的结果也要置入栈中
+        rtPrm.stack.add(TypePtr(PType.P_U32string,tmp));//新生成的结果也要置入栈中
     }else{
         // 入栈一个空字符串，以满足生成要求
-        rtPrm.stack.append(TypePtr(PType.P_U32string,initU32str()));
+        rtPrm.stack.add(TypePtr(PType.P_U32string,initU32str()));
     }
     return 1;
 }

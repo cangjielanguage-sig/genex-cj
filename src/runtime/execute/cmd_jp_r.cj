@@ -20,12 +20,14 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
-import genex.global.{ CmdBase }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.global.{ CmdBase,CmdJpR }
 
-public func cmdStkMergeS(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
-    //记录起始点尺寸
-    rtPrm.lstMergeStartIdx.append(rtPrm.stack.size);
-    return 1;
+public func cmdJpR(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+    return if(rtPrm.random.randomIdx(UInt32(rtPrm.i)) >= 0.5){
+        Int64((ncmd as CmdJpR).getOrThrow().data)
+    }else{
+        1;
+    }
 }

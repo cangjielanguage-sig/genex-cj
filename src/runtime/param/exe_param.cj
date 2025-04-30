@@ -20,15 +20,15 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.param
-import genex.config.{ VMrun_timeRANGE,C_CHAR_MAX }
+package genex.runtime.param
+import genex.config.{ VMruntimeRANGE,C_CHAR_MAX }
 import genex.global.{ CmdManager }
 import genex.utile.{ Char32,RcgRandom }
-import genex.run_time.fun_mgr.{ FunMgr }
+import genex.runtime.fun_mgr.{ FunMgr }
 import std.collection.{ HashMap,ArrayList }
-import genex.run_time.type_ptr.{ TypePtr }
+import genex.runtime.type_ptr.{ TypePtr }
 
-public class run_timeParam {
+public class runtimeParam {
     public init(funs:FunMgr,cmdr:CmdManager,seed:UInt32,MaxCharv:Char32){
         this.cmd = cmdr;
         this.m_funs = funs;
@@ -41,7 +41,7 @@ public class run_timeParam {
     public let m_funs:FunMgr;
     public let jumpTable:HashMap<Int64,Int64> = HashMap<Int64,Int64>();
     public var random:RcgRandom;
-    public var i:VMrun_timeRANGE = 0;
+    public var i:VMruntimeRANGE = 0;
     public var m_fatalError:Bool = false;
     public var MaxChar:Char32 = C_CHAR_MAX;
 

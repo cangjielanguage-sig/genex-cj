@@ -31,13 +31,13 @@ public class ErrorMgr<T,F> {
     }
 
     public func pushError(errInfo:T){
-        errors.append(errInfo)
+        errors.add(errInfo)
     }
     
     public func popError():Option<T>{
         if(errors.size > 0){
             let tmp:T = errors[errors.size - 1]
-            errors.remove(errors.size - 1)
+            errors.remove(at:errors.size - 1)
             return tmp
         }else{
             return None

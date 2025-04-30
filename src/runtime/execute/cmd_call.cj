@@ -20,31 +20,29 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
-import genex.run_time.fun_mgr.{ FunType }
-import genex.run_time.type_ptr.{ TypePtr,PType }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.runtime.fun_mgr.{ FunType }
+import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase,CmdCall }
-import genex.utile.{ U32string,initU32str,TextRange }
+import genex.utile.{ U32string,initU32str }
 import std.collection.{ ArrayList }
 
-public func cmdGenerate(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
-    let tPtr:TypePtr = rtPrm.stack[rtPrm.stack.size - 1];rtPrm.stack.remove(rtPrm.stack.size - 1);//获取栈顶内容
+public func cmdCall(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+    let tmpData:CmdCall = (ncmd as CmdCall).getOrThrow();
 
-    let gStrData:U32string = initU32str();
-
-    if(tPtr.ptype == PType.P_U32string/*STR*/){
-        let dataPtr:U32string = (tPtr.ptr as U32string).getOrThrow();
-        gStrData.appendAll(dataPtr);
-    }else if(tPtr.ptype == PType.P_TextRange/*textRange*/){
-        let dataPtr:TextRange = (tPtr.ptr as TextRange).getOrThrow();
-        if(!dataPtr.isNull(rtPrm.MaxChar)){
-            gStrData.append(dataPtr.getRangeChar(rtPrm.MaxChar,{idx:Int64=>
+    var callResult:U32string = initU32str();
+    if(tmpData.data.size > 0 && rtPrm.m_funs.haveFun(tmpData.data[0])){
+        let param:ArrayList<U32string> = ArrayList<U32string>(tmpData.data.clone(1..tmpData.data.size));
+        let tmpFun:?FunType = rtPrm.m_funs.getFun(tmpData.data[0]);
+        if(!tmpFun.isNone()){
+            callResult = tmpFun.getOrThrow()(rtPrm.stack,param,{idx:Int64=>
                 return rtPrm.random.randomIdx(UInt32(idx + 1 + rtPrm.i));
-            }));
+            });
         }
+        
     }
     
-    rtPrm.stack.append(TypePtr(PType.P_U32string,gStrData));//新生成的结果也要置入栈中
+    rtPrm.stack.add(TypePtr(PType.P_U32string,callResult));//新生成的结果也要置入栈中
     return 1;
 }

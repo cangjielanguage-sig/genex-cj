@@ -41,13 +41,13 @@ public class cBase64{
             idx++
             tmp[3] = data[idx]
             idx++
-            strEncode.append(Rune(encodTable[Int64(tmp[1] >> 2)]))
-            strEncode.append(Rune(encodTable[Int64(((tmp[1] << 4) | (tmp[2] >> 4)) & 0x3F)]))
-            strEncode.append(Rune(encodTable[Int64(((tmp[2] << 2) | (tmp[3] >> 6)) & 0x3F)]))
-            strEncode.append(Rune(encodTable[Int64(tmp[3] & 0x3F)]))
+            strEncode.add(Rune(encodTable[Int64(tmp[1] >> 2)]))
+            strEncode.add(Rune(encodTable[Int64(((tmp[1] << 4) | (tmp[2] >> 4)) & 0x3F)]))
+            strEncode.add(Rune(encodTable[Int64(((tmp[2] << 2) | (tmp[3] >> 6)) & 0x3F)]))
+            strEncode.add(Rune(encodTable[Int64(tmp[3] & 0x3F)]))
             lineLen += 4
             if(lineLen == 76) {
-                strEncode.appendAll("\r\n".toRuneArray());
+                strEncode.add(all:"\r\n".toRuneArray());
                 lineLen = 0;
             }
         }
@@ -56,19 +56,19 @@ public class cBase64{
         if(mod == 1){
             tmp[1] = data[idx]
             idx++
-            strEncode.append(Rune(encodTable[Int64((tmp[1] & 0xFC) >> 2)]))
-            strEncode.append(Rune(encodTable[Int64(((tmp[1] & 0x03) << 4))]))
-            strEncode.appendAll("==".toRuneArray());
+            strEncode.add(Rune(encodTable[Int64((tmp[1] & 0xFC) >> 2)]))
+            strEncode.add(Rune(encodTable[Int64(((tmp[1] & 0x03) << 4))]))
+            strEncode.add(all:"==".toRuneArray());
         }
         else if(mod == 2){
             tmp[1] = data[idx]
             idx++
             tmp[2] = data[idx]
             idx++
-            strEncode.append(Rune(encodTable[Int64((tmp[1] & 0xFC) >> 2)]))
-            strEncode.append(Rune(encodTable[Int64(((tmp[1] & 0x03) << 4) | ((tmp[2] & 0xF0) >> 4))]))
-            strEncode.append(Rune(encodTable[Int64(((tmp[2] & 0x0F) << 2))]))
-            strEncode.append(r'=');
+            strEncode.add(Rune(encodTable[Int64((tmp[1] & 0xFC) >> 2)]))
+            strEncode.add(Rune(encodTable[Int64(((tmp[1] & 0x03) << 4) | ((tmp[2] & 0xF0) >> 4))]))
+            strEncode.add(Rune(encodTable[Int64(((tmp[2] & 0x0F) << 2))]))
+            strEncode.add(r'=');
         }
 
         return String(strEncode)
@@ -102,15 +102,15 @@ public class cBase64{
                 idx++
                 nValue += Int64(decodeTable[Int64(data[idx])]) << 12
                 idx++
-                strDecode.append(UInt8((nValue & 0x00FF0000) >> 16))
+                strDecode.add(UInt8((nValue & 0x00FF0000) >> 16))
                 if (Rune(data[idx]) != r'='){
                     nValue += Int64(decodeTable[Int64(data[idx])]) << 6
                     idx++
-                    strDecode.append(UInt8((nValue & 0x0000FF00) >> 8))
+                    strDecode.add(UInt8((nValue & 0x0000FF00) >> 8))
                     if (Rune(data[idx]) != r'='){
                         nValue += Int64(decodeTable[Int64(data[idx])])
                         idx++
-                        strDecode.append(UInt8(nValue & 0x000000FF));
+                        strDecode.add(UInt8(nValue & 0x000000FF));
                     }
                 }
                 i += 4;

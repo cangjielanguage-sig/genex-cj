@@ -20,10 +20,10 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase,CmdJump }
 
-public func cmdJump(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
+public func cmdJump(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     return Int64((ncmd as CmdJump).getOrThrow().data)
 }

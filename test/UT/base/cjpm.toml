@@ -1,10 +1,12 @@
 [dependencies]
-genex = { path = "../../../", version = "1.0.0" }
+  [dependencies.genex]
+    path = "../../../"
+    version = "1.0.0"
 
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "--import-path ../../../target/release/genex -Woff unused --debug-macro -g -O0"
+  compile-option = "--import-path ../../../target/release/genex -Woff unused  -g -O0"
   description = "Genex Test"
   link-option = ""
   name = "genexTest"
@@ -15,53 +17,58 @@ genex = { path = "../../../", version = "1.0.0" }
   version = "1.0.0"
   [package.package-configuration]
 
-  [target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
-    "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
-    "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
-    "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
-    "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
-    "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
-    "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
-    "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
-    "genex.config" = "../../../target/release/genex/genex.config.cjo"
-    "genex.global" = "../../../target/release/genex/genex.global.cjo"
-    "genex.run_time" = "../../../target/release/genex/genex.run_time.cjo"
-    "genex.run_time.execute" = "../../../target/release/genex/genex.run_time.execute.cjo"
-    "genex.run_time.fun_mgr" = "../../../target/release/genex/genex.run_time.fun_mgr.cjo"
-    "genex.run_time.param" = "../../../target/release/genex/genex.run_time.param.cjo"
-    "genex.run_time.type_ptr" = "../../../target/release/genex/genex.run_time.type_ptr.cjo"
-    "genex.utile" = "../../../target/release/genex/genex.utile.cjo"
-
-  [target.x86_64-apple-darwin.bin-dependencies.package-option]
-    "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
-    "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
-    "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
-    "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
-    "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
-    "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
-    "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
-    "genex.config" = "../../../target/release/genex/genex.config.cjo"
-    "genex.global" = "../../../target/release/genex/genex.global.cjo"
-    "genex.run_time" = "../../../target/release/genex/genex.run_time.cjo"
-    "genex.run_time.execute" = "../../../target/release/genex/genex.run_time.execute.cjo"
-    "genex.run_time.fun_mgr" = "../../../target/release/genex/genex.run_time.fun_mgr.cjo"
-    "genex.run_time.param" = "../../../target/release/genex/genex.run_time.param.cjo"
-    "genex.run_time.type_ptr" = "../../../target/release/genex/genex.run_time.type_ptr.cjo"
-    "genex.utile" = "../../../target/release/genex/genex.utile.cjo"
-
-  [target.x86_64-w64-mingw32.bin-dependencies.package-option]
-    "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
-    "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
-    "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
-    "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
-    "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
-    "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
-    "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
-    "genex.config" = "../../../target/release/genex/genex.config.cjo"
-    "genex.global" = "../../../target/release/genex/genex.global.cjo"
-    "genex.run_time" = "../../../target/release/genex/genex.run_time.cjo"
-    "genex.run_time.execute" = "../../../target/release/genex/genex.run_time.execute.cjo"
-    "genex.run_time.fun_mgr" = "../../../target/release/genex/genex.run_time.fun_mgr.cjo"
-    "genex.run_time.param" = "../../../target/release/genex/genex.run_time.param.cjo"
-    "genex.run_time.type_ptr" = "../../../target/release/genex/genex.run_time.type_ptr.cjo"
-    "genex.utile" = "../../../target/release/genex/genex.utile.cjo"
+[target]
+  [target.x86_64-unknown-linux-gnu]
+    [target.x86_64-unknown-linux-gnu.bin-dependencies]
+      [target.x86_64-unknown-linux-gnu.bin-dependencies.package-option]
+        "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
+        "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
+        "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
+        "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
+        "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
+        "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
+        "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
+        "genex.config" = "../../../target/release/genex/genex.config.cjo"
+        "genex.global" = "../../../target/release/genex/genex.global.cjo"
+        "genex.runtime" = "../../../target/release/genex/genex.runtime.cjo"
+        "genex.runtime.execute" = "../../../target/release/genex/genex.runtime.execute.cjo"
+        "genex.runtime.fun_mgr" = "../../../target/release/genex/genex.runtime.fun_mgr.cjo"
+        "genex.runtime.param" = "../../../target/release/genex/genex.runtime.param.cjo"
+        "genex.runtime.type_ptr" = "../../../target/release/genex/genex.runtime.type_ptr.cjo"
+        "genex.utile" = "../../../target/release/genex/genex.utile.cjo"
+  [target.x86_64-apple-darwin]
+    [target.x86_64-apple-darwin.bin-dependencies]
+      [target.x86_64-apple-darwin.bin-dependencies.package-option]
+        "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
+        "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
+        "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
+        "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
+        "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
+        "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
+        "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
+        "genex.config" = "../../../target/release/genex/genex.config.cjo"
+        "genex.global" = "../../../target/release/genex/genex.global.cjo"
+        "genex.runtime" = "../../../target/release/genex/genex.runtime.cjo"
+        "genex.runtime.execute" = "../../../target/release/genex/genex.runtime.execute.cjo"
+        "genex.runtime.fun_mgr" = "../../../target/release/genex/genex.runtime.fun_mgr.cjo"
+        "genex.runtime.param" = "../../../target/release/genex/genex.runtime.param.cjo"
+        "genex.runtime.type_ptr" = "../../../target/release/genex/genex.runtime.type_ptr.cjo"
+        "genex.utile" = "../../../target/release/genex/genex.utile.cjo"
+  [target.x86_64-w64-mingw32]
+    [target.x86_64-w64-mingw32.bin-dependencies]
+      [target.x86_64-w64-mingw32.bin-dependencies.package-option]
+        "genex.compiler.ast" = "../../../target/release/genex/genex.compiler.ast.cjo"
+        "genex.compiler" = "../../../target/release/genex/genex.compiler.cjo"
+        "genex.compiler.generate" = "../../../target/release/genex/genex.compiler.generate.cjo"
+        "genex.compiler.lex" = "../../../target/release/genex/genex.compiler.lex.cjo"
+        "genex.compiler.parser_param" = "../../../target/release/genex/genex.compiler.parser_param.cjo"
+        "genex.compiler.parser" = "../../../target/release/genex/genex.compiler.parser.cjo"
+        "genex.compiler.semantics" = "../../../target/release/genex/genex.compiler.semantics.cjo"
+        "genex.config" = "../../../target/release/genex/genex.config.cjo"
+        "genex.global" = "../../../target/release/genex/genex.global.cjo"
+        "genex.runtime" = "../../../target/release/genex/genex.runtime.cjo"
+        "genex.runtime.execute" = "../../../target/release/genex/genex.runtime.execute.cjo"
+        "genex.runtime.fun_mgr" = "../../../target/release/genex/genex.runtime.fun_mgr.cjo"
+        "genex.runtime.param" = "../../../target/release/genex/genex.runtime.param.cjo"
+        "genex.runtime.type_ptr" = "../../../target/release/genex/genex.runtime.type_ptr.cjo"
+        "genex.utile" = "../../../target/release/genex/genex.utile.cjo"

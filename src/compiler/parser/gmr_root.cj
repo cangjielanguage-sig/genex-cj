@@ -36,7 +36,7 @@ public func createRoot(psobj:ASTParam):Option<Expression>{
             //出现空语句，意味着底层构建出现错误
             continue;
         }
-        root.mExpressions.append(eTmp.getOrThrow());
+        root.mExpressions.add(eTmp.getOrThrow());
     }
     return root;
 }

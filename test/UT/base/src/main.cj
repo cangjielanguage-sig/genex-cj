@@ -7,8 +7,8 @@ import genex.utile.{ RcgRandom,cBase64,TextRange,string2U32string,u32string2Stri
 import std.collection.{ ArrayList }
 import genex.global.{CmdBase,VM_CMD,CmdManager}
 import genex.compiler.{ GenexC }
-import genex.run_time.{ GenexR }
-import genex.run_time.type_ptr.{TypePtr }
+import genex.runtime.{ GenexR }
+import genex.runtime.type_ptr.{TypePtr }
 
 
 @Test

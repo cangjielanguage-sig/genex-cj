@@ -20,11 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time
+package genex.runtime
 import genex.config.{ C_CHAR_MAX }
-import genex.run_time.fun_mgr.{ FunMgr,FunType }
-import genex.run_time.param.{ run_timeParam }
-import genex.run_time.execute.{ exeRun }
+import genex.runtime.fun_mgr.{ FunMgr,FunType }
+import genex.runtime.param.{ runtimeParam }
+import genex.runtime.execute.{ exeRun }
 import genex.global.{ CmdManager }
 import genex.utile.{ U32string,initU32str,RcgRandom,string2U32string }
 
@@ -35,7 +35,7 @@ let funs:FunMgr = FunMgr();
 public class GenexR{
     //指令集
     private var cmd:CmdManager;
-    private let runParam:run_timeParam;
+    private let runParam:runtimeParam;
     private var seed:UInt32 = 0;
     private var offset:UInt32 = 0;
 
@@ -46,7 +46,7 @@ public class GenexR{
     public init(strCode:String){
         this.cmd = CmdManager(strCode);
         this.seed = 0;
-        this.runParam = run_timeParam(funs,this.cmd,seed,C_CHAR_MAX);
+        this.runParam = runtimeParam(funs,this.cmd,seed,C_CHAR_MAX);
     }
     /// @brief 创建执行对象
     /// @param cmdr 指令集
@@ -55,7 +55,7 @@ public class GenexR{
     public init(cmdr:CmdManager){
         this.cmd = cmdr
         this.seed = 0;
-        this.runParam = run_timeParam(funs,this.cmd,seed,C_CHAR_MAX);
+        this.runParam = runtimeParam(funs,this.cmd,seed,C_CHAR_MAX);
     }
     /// @brief 创建执行对象
     /// @param strCode 字节码
@@ -71,7 +71,7 @@ public class GenexR{
         exeRun(this.runParam);
         let tmp:U32string = initU32str();
         for(element in this.runParam.stack){
-            tmp.appendAll((element.ptr as U32string).getOrThrow())
+            tmp.add(all:(element.ptr as U32string).getOrThrow())
         }
         this.runParam.stack.clear();
         return tmp;
@@ -86,7 +86,7 @@ public class GenexR{
         exeRun(this.runParam);
         let tmp:U32string = initU32str();
         for(element in this.runParam.stack){
-            tmp.appendAll((element.ptr as U32string).getOrThrow())
+            tmp.add(all:(element.ptr as U32string).getOrThrow())
         }
         this.runParam.stack.clear();
         return tmp;

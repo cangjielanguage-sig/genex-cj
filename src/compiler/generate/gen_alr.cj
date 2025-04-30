@@ -34,7 +34,7 @@ public func generateAlr(astp:ASTParam,nd:Node,step:Int64){
     let strv:ArrayList<U32string> = ArrayList<U32string>();
     for (i in 0..nNode.mExpressions.size){
         if(nNode.mExpressions[i].getType() == NodeType.NODE_CSTR){
-            strv.append((nNode.mExpressions[i] as NodeStr).getOrThrow().value);
+            strv.add((nNode.mExpressions[i] as NodeStr).getOrThrow().value);
         }
     }
     //插入一个函数执行指令

@@ -20,10 +20,10 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.fun_mgr
+package genex.runtime.fun_mgr
 import genex.utile.{ U32string,u32string2String }
 import std.collection.{ HashMap,ArrayList }
-import genex.run_time.type_ptr.{ TypePtr }
+import genex.runtime.type_ptr.{ TypePtr }
 
 
 public type FunType = (stk:ArrayList<TypePtr>,param:ArrayList<U32string>,rand:(seed:Int64)->Float64)->U32string;
@@ -34,13 +34,13 @@ public class FunMgr{
     public func registerFun(funName:U32string,fun:FunType,mandatory!:Bool = false):Bool{
         let funNameTmp:String = u32string2String(funName)
         if(mandatory){
-            this.funMap.put(funNameTmp,fun);
+            this.funMap.add(funNameTmp,fun);
             return true;
         }else{
             if(this.funMap.contains(funNameTmp)){
                 return false;
             }
-            this.funMap.put(funNameTmp,fun);
+            this.funMap.add(funNameTmp,fun);
             return true;
         }
     }

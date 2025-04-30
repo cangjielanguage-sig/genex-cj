@@ -42,7 +42,7 @@ public func createMlr(psobj:ASTParam):Option<Expression>{
                 //出现空语句，意味着底层构建出现错误
                 continue;
             }
-            eTmp.mExpressions.append(tmp.getOrThrow());
+            eTmp.mExpressions.add(tmp.getOrThrow());
         }
         if(!(tk.tkType == TokenType.GE_MBR && gmrObj.nextToken(tk))){
             //错误 [] 未封闭

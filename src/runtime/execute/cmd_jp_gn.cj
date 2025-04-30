@@ -20,16 +20,16 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package genex.run_time.execute
-import genex.run_time.param.{ run_timeParam }
-import genex.run_time.fun_mgr.{ FunType }
-import genex.run_time.type_ptr.{ TypePtr,PType }
+package genex.runtime.execute
+import genex.runtime.param.{ runtimeParam }
+import genex.runtime.fun_mgr.{ FunType }
+import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase,CmdJpGN }
 import genex.utile.{ U32string,initU32str,TextRange,pair }
 import std.collection.{ ArrayList }
 import std.math.{ floor }
 
-public func cmdJpGn(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
+public func cmdJpGn(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     let idMinMaxJp:Array<UInt64> = (ncmd as CmdJpGN).getOrThrow().data;
     
     var count:?Int64 = rtPrm.jumpTable.get(Int64(idMinMaxJp[0]));
@@ -37,7 +37,7 @@ public func cmdJpGn(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
         //生成执行次数
         let gCount:Int64 = Int64(floor(rtPrm.random.randomIdx(UInt32(rtPrm.i)) * Float64(idMinMaxJp[2] - idMinMaxJp[1]) + Float64(idMinMaxJp[1])));
         if(gCount > 0){
-            rtPrm.jumpTable.put(Int64(idMinMaxJp[0]),gCount - 1);
+            rtPrm.jumpTable.add(Int64(idMinMaxJp[0]),gCount - 1);
             return -Int64(idMinMaxJp[3]);
         }else{
             return 1;
@@ -48,7 +48,7 @@ public func cmdJpGn(rtPrm:run_timeParam,ncmd:CmdBase):Int64{
             rtPrm.jumpTable.remove(Int64(idMinMaxJp[0]));
             return 1;
         }else{
-            rtPrm.jumpTable.put(Int64(idMinMaxJp[0]),count.getOrThrow() - 1);
+            rtPrm.jumpTable.add(Int64(idMinMaxJp[0]),count.getOrThrow() - 1);
             return -Int64(idMinMaxJp[3]);
         }
     }

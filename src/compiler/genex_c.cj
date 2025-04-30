@@ -81,7 +81,7 @@ public class GenexC
         let tmp:ArrayList<(Int64,Int64)> = ArrayList<(Int64,Int64)>();
         while (this.gmr.haveError()){
             //翻转顺序
-            tmp.append(this.gmr.getError().getOrThrow());
+            tmp.add(this.gmr.getError().getOrThrow());
         }
         return tmp.toArray();
     }
