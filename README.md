@@ -1,4 +1,5 @@
 <div align="center">
+<img alt="" src="./doc/assets/logo.png" style="display: inline-block;"/>
 <h1>Genex_CJ</h1>
 </div>
 
