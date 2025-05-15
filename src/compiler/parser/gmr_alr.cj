@@ -34,7 +34,7 @@ public func createAlr(psobj:ASTParam):Option<Expression>{
     if(gmrObj.nextToken(tk)){eTmp.setPos(Int64(tk.pos));// <
         var tmp:?Expression = None;
         while(gmrObj.peekToken(tk) && tk.tkType != TokenType.GE_ABR){
-            if(tk.tkType == TokenType.GE_COM){
+            if(tk.tkType == TokenType.GE_COM && gmrObj.nextToken(tk)){
                 //出现 , 自动过滤
                 continue;
             }
