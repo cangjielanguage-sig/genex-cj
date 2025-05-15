@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.1-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.2-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -207,6 +207,7 @@
 	import genex.runtime.{ GenexR }
 	import genex.utile.{ u32string2String }
 	// 或者全量引入也可
+    import genex.*
     ```
 
 2. 编译并输出结果

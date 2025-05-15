@@ -6,7 +6,7 @@
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "--import-path ../../../target/release/genex -Woff unused  -g -O0 --diagnostic-format=noColor"
+  compile-option = "--cfg \"PLATFORM_BIT=32\" --import-path ../../../target/release/genex -Woff unused  -g -O0 --diagnostic-format=noColor"
   description = "Genex Test"
   link-option = ""
   name = "genexTest"

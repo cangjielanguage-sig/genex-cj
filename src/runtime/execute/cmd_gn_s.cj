@@ -58,7 +58,7 @@ public func cmdGnS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
         for(i in 0..gCount){
             let min:Float32 = Float32(dataPtr[0])
             let max:Float32 = Float32(dataPtr[1])
-            gStrData.add(all:uIntToU32Str(UInt64(floor(Float32(rtPrm.random.randomIdx(UInt32(rtPrm.i))) * (max - min) + min))))
+            gStrData.add(all:uIntToU32Str(UInt64(floor(Float32(rtPrm.random.randomIdx(UInt32(rtPrm.i + i))) * (max - min) + min))))
         }
         
     }

@@ -14,7 +14,7 @@ import genex.runtime.type_ptr.{TypePtr }
 @Test
 func TestCall(): Int64 {
     // 将GenexC编译为字节码
-    let gc:GenexC = GenexC("([a-z];){1}{3}____<rand>{12~89}");
+    let gc:GenexC = GenexC("([a-z];){1}{3}____<rand><12,89>");
     // 判断是否存在错误
     if(gc.getError().size == 0){
         // 获取文本字节码

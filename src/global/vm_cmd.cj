@@ -44,15 +44,15 @@ public enum VM_CMD{
             case CMD_UNKNOWN => 0
             case CMD_PUSH_STR => 1
             case CMD_PUSH_RANGE => 2
-            case CMD_GENERATE => 3
-            case CMD_GN_S => 4
-            case CMD_JUMP => 5
-            case CMD_JP_R => 6
-            case CMD_JP_GN => 7
-            case CMD_CALL => 8
-            case CMD_STK_MERGE_S => 9
-            case CMD_STK_MERGE_E => 10
-            case CMD_PUSH_NRANGE => 11
+            case CMD_PUSH_NRANGE => 3
+            case CMD_GENERATE => 4
+            case CMD_GN_S => 5
+            case CMD_JUMP => 6
+            case CMD_JP_R => 7
+            case CMD_JP_GN => 8
+            case CMD_CALL => 9
+            case CMD_STK_MERGE_S => 10
+            case CMD_STK_MERGE_E => 11
             case CMD_MAX => 0xff
         }
     }
@@ -61,15 +61,15 @@ public enum VM_CMD{
             case 0 => CMD_UNKNOWN
             case 1 => CMD_PUSH_STR
             case 2 => CMD_PUSH_RANGE
-            case 3 => CMD_GENERATE
-            case 4 => CMD_GN_S
-            case 5 => CMD_JUMP
-            case 6 => CMD_JP_R
-            case 7 => CMD_JP_GN
-            case 8 => CMD_CALL
-            case 9 => CMD_STK_MERGE_S
-            case 10 => CMD_STK_MERGE_E
-            case 11 => CMD_PUSH_NRANGE
+            case 3 => CMD_PUSH_NRANGE
+            case 4 => CMD_GENERATE
+            case 5 => CMD_GN_S
+            case 6 => CMD_JUMP
+            case 7 => CMD_JP_R
+            case 8 => CMD_JP_GN
+            case 9 => CMD_CALL
+            case 10 => CMD_STK_MERGE_S
+            case 11 => CMD_STK_MERGE_E
             case _ => CMD_MAX
         }
     }

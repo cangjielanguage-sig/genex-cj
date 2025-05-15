@@ -3,7 +3,7 @@
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "--cfg \"PLATFORM_BIT=64\" -Woff unused --debug-macro -g -O0"
+  compile-option = "--cfg \"PLATFORM_BIT=32\" -Woff unused --debug-macro -g -O0"
   description = "Genex Cangjie SDK Implementation"
   link-option = ""
   name = "genex"
@@ -13,7 +13,3 @@
   target-dir = "target"
   version = "1.0.0"
   [package.package-configuration]
-
-[profile]
-  [profile.customized-option]
-    rgfCfg = "--cfg \"PLATFORM_BIT=64\""
