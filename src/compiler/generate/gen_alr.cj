@@ -44,8 +44,15 @@ public func generateAlr(astp:ASTParam,nd:Node,step:Int64){
         let idx0V = u32string2String(strv[0])
         let idx1V = u32string2String(strv[1])
         if(!UInt32.tryParse(idx0V).isNone() && !UInt32.tryParse(idx1V).isNone()){
+            var min = UInt32.parse(idx0V)
+            var max = UInt32.parse(idx1V)
+            if(min > max){
+                let tmp:UInt32 = min;
+                min = max;
+                max = tmp;
+            }
             //数值范围入栈
-            astp.cmdObj.append(CmdPushNRange(UInt32.parse(idx0V),UInt32.parse(idx1V)));
+            astp.cmdObj.append(CmdPushNRange(min,max));
             //生成一次前面的内容
             astp.cmdObj.append(CmdBase(VM_CMD.CMD_GENERATE));
         }
