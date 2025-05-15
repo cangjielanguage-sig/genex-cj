@@ -46,9 +46,9 @@ public func cmdGenerate(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
         }
     }else if(tPtr.ptype == PType.P_NumRange/*NumRange*/){
         let dataPtr:(UInt32,UInt32) = (tPtr.ptr as pair).getOrThrow();
-        let min:Float32 = Float32(dataPtr[0])
-        let max:Float32 = Float32(dataPtr[1])
-        gStrData.add(all:uIntToU32Str(UInt64(floor(Float32(rtPrm.random.randomIdx(UInt32(rtPrm.i))) * (max - min) + min))))
+        let min:Float64 = Float64(dataPtr[0])
+        let max:Float64 = Float64(dataPtr[1])
+        gStrData.add(all:uIntToU32Str(UInt64(floor(Float64(rtPrm.random.randomIdx(UInt32(rtPrm.i))) * (max - min) + min))))
     }
     
     rtPrm.stack.add(TypePtr(PType.P_U32string,gStrData));//新生成的结果也要置入栈中
