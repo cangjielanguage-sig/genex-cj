@@ -53,6 +53,16 @@ public func cmdGnS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
                 }));
             }
         }
+    }else if(tPtr.ptype == PType.P_NumRange/*NumRange*/){
+        let dataPtr:(UInt32,UInt32) = (tPtr.ptr as pair).getOrThrow();
+        for(i in 0..gCount){
+            let min:Float32 = Float32(dataPtr[0])
+            let max:Float32 = Float32(dataPtr[1])
+            for(utf8Char in UInt32(floor(Float32(rtPrm.random.randomIdx(UInt32(rtPrm.i))) * (max - min) + min)).toString().toRuneArray()){
+                gStrData.add(UInt32(utf8Char))
+            }
+        }
+        
     }
 
     rtPrm.stack.add(TypePtr(PType.P_U32string,gStrData));//新生成的结果也要置入栈中

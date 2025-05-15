@@ -39,6 +39,7 @@ public enum TokenType {
     | GE_XOR             // ^
     | GE_COM             // ,
     | GE_SUB             // -
+    | GE_TIL             // ~
     | GE_ABL             // <
     | GE_ABR             // >
     | GE_IDw             // \w [A-Za-z0-9_]
@@ -68,18 +69,19 @@ public enum TokenType {
             case GE_XOR => 11u8
             case GE_COM => 12u8
             case GE_SUB => 13u8
-            case GE_ABL => 14u8
-            case GE_ABR => 15u8
-            case GE_IDw => 16u8
-            case GE_IDW => 17u8
-            case GE_IDd => 18u8
-            case GE_IDD => 19u8
-            case GE_IDs => 20u8
-            case GE_IDS => 21u8
-            case GE_STRR => 22u8
-            case GE_STR => 23u8
-            case GE_NUM => 24u8
-            case _ => 25u8
+            case GE_TIL => 14u8
+            case GE_ABL => 15u8
+            case GE_ABR => 16u8
+            case GE_IDw => 17u8
+            case GE_IDW => 18u8
+            case GE_IDd => 19u8
+            case GE_IDD => 20u8
+            case GE_IDs => 21u8
+            case GE_IDS => 22u8
+            case GE_STRR => 23u8
+            case GE_STR => 24u8
+            case GE_NUM => 25u8
+            case _ => 26u8
         }
     }
     public const static func num2e(num:UInt8):TokenType{
@@ -98,17 +100,18 @@ public enum TokenType {
             case 11u8 => GE_XOR
             case 12u8 => GE_COM
             case 13u8 => GE_SUB
-            case 14u8 => GE_ABL
-            case 15u8 => GE_ABR
-            case 16u8 => GE_IDw
-            case 17u8 => GE_IDW
-            case 18u8 => GE_IDd
-            case 19u8 => GE_IDD
-            case 20u8 => GE_IDs
-            case 21u8 => GE_IDS
-            case 22u8 => GE_STRR
-            case 23u8 => GE_STR
-            case 24u8 => GE_NUM
+            case 14u8 => GE_TIL
+            case 15u8 => GE_ABL
+            case 16u8 => GE_ABR
+            case 17u8 => GE_IDw
+            case 18u8 => GE_IDW
+            case 19u8 => GE_IDd
+            case 20u8 => GE_IDD
+            case 21u8 => GE_IDs
+            case 22u8 => GE_IDS
+            case 23u8 => GE_STRR
+            case 24u8 => GE_STR
+            case 25u8 => GE_NUM
             case _ => GE_ERROR
         }
     }
@@ -178,21 +181,22 @@ const SY_OR_BIT :UInt32 = 0b00000000000000000000010000000000 // |
 const SY_XOR_BIT:UInt32 = 0b00000000000000000000100000000000 // ^
 const SY_COM_BIT:UInt32 = 0b00000000000000000001000000000000 // ,
 const SY_SUB_BIT:UInt32 = 0b00000000000000000010000000000000 // -
-const SY_ABL_BIT:UInt32 = 0b00000000000000000100000000000000 // <
-const SY_ABR_BIT:UInt32 = 0b00000000000000001000000000000000 // >
-const SY_NUM_BIT:UInt32 = 0b00000000000000010000000000000000 // num
-const SY_ID__BIT:UInt32 = 0b00000000000000100000000000000000 // 特殊转义字符(\w \W \d \D \s \S)
+const SY_TIL_BIT:UInt32 = 0b00000000000000000100000000000000 // ~
+const SY_ABL_BIT:UInt32 = 0b00000000000000001000000000000000 // <
+const SY_ABR_BIT:UInt32 = 0b00000000000000010000000000000000 // >
+const SY_NUM_BIT:UInt32 = 0b00000000000000100000000000000000 // num
+const SY_ID__BIT:UInt32 = 0b00000000000001000000000000000000 // 特殊转义字符(\w \W \d \D \s \S)
 const DEFAULT_SYMBOL_CFG:UInt32 = (
     SY_ADD_BIT | SY_MUL_BIT | SY_QUE_BIT | SY_DOT_BIT | SY_MBL_BIT |
     SY_MBR_BIT | SY_BRL_BIT | SY_BRR_BIT | SY_LBL_BIT | SY_LBR_BIT |
     SY_OR_BIT  | SY_ABL_BIT | SY_ABR_BIT | SY_ID__BIT
 )
 const MBL_EXT_MODE:UInt32 = (SY_SUB_BIT | SY_XOR_BIT | SY_MBL_BIT | SY_MBR_BIT | SY_ID__BIT) // [ 扩展模式启动（启动时只有 “-” “^” "[" "]" "特殊转义字符" 类型的Token会被产出）
-const LBL_EXT_MODE:UInt32 = (SY_NUM_BIT | SY_COM_BIT | SY_LBL_BIT | SY_LBR_BIT) // { 扩展模式启动（启动时只有 “数值” “,” "{" “}” 类型的Token会被产出）
+const LBL_EXT_MODE:UInt32 = (SY_NUM_BIT | SY_COM_BIT | SY_LBL_BIT | SY_LBR_BIT | SY_TIL_BIT) // { 扩展模式启动（启动时只有 “数值” “,” "{" “}” “~” 类型的Token会被产出）
 const ABL_EXT_MODE:UInt32 = (SY_COM_BIT | SY_ABL_BIT | SY_ABR_BIT) // < 扩展模式启动（启动时只有 “," "<" “>” 类型的Token会被产出）
 
 
-const GLB_CHARS:VArray<Char32,$16> = [
+const GLB_CHARS:VArray<Char32,$17> = [
     0x2Bu32,    //+
     0x2Au32,    //*
     0x3Fu32,    //?
@@ -207,6 +211,7 @@ const GLB_CHARS:VArray<Char32,$16> = [
     0x5Eu32,    //^
     0x2Cu32,    //,
     0x2Du32,    //-
+    0x7Eu32,    //~
     0x3Cu32,    //<
     0x3Eu32     //>
 ]

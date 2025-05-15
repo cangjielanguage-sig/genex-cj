@@ -25,17 +25,20 @@ package genex.runtime.type_ptr
 public enum PType{
     | P_U32string
     | P_TextRange
+    | P_NumRange
 
     public const static func e2Num(tk:PType):UInt8{
         return match (tk) {
             case P_U32string => 0u8
-            case _ => 1u8
+            case P_TextRange => 1u8
+            case _ => 2u8
         }
     }
     public const static func num2e(num:UInt8):PType{
         return match (num) {
             case 0u8 => P_U32string
-            case _ => P_TextRange
+            case 1u8 => P_TextRange
+            case _ => P_NumRange
         }
     }
     public operator func ==(right:PType):Bool{

@@ -183,6 +183,19 @@ public class CmdPushRange <: CmdBase{
         return this.getType2Str() + "~" + cBase64.encode(unicodeToByteArr(this.data.range2str())) + "~";
     }
 };
+// ---- PUSH_NRANGE
+public class CmdPushNRange <: CmdBase{
+    public init(low:UInt32,high:UInt32){
+        super(VM_CMD.CMD_PUSH_NRANGE)
+        this.data = (low,high);
+    }
+
+    public let data:pair;
+
+    public func convert2str():String{
+        return this.getType2Str() + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[0]))) + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[1]))) + "~";
+    }
+};
 // ---- CMD_GN_S
 public class CmdGnS <: CmdBase{
     public init(low:UInt32,high:UInt32){
@@ -360,6 +373,25 @@ public class CmdManager{
                     vCmd.add(CmdPushRange(tmpObj));
                 }
                 i++;
+            }else if(
+                cmdType == VM_CMD.CMD_PUSH_NRANGE
+            ){
+                let data0:Array<Byte> = cBase64.decode(list[i + 1]);
+                let data1:Array<Byte> = cBase64.decode(list[i + 2]);
+                if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
+                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,8);
+                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,8);
+                    if(!cacptr0.isNone() && !cacptr1.isNone()){
+                        let v1 = byteArrToUInt64(cacptr0.getOrThrow());
+                        let value1 = UInt32(byteArrToUInt64(cacptr0.getOrThrow()));
+                        let value2 = UInt32(byteArrToUInt64(cacptr1.getOrThrow()))
+                        let tmp:CmdPushNRange = CmdPushNRange(value1,value2)
+                        vCmd.add(tmp);
+                    }
+                }else{
+                    vCmd.add(CmdPushNRange(UInt32(byteArrToUInt64(data0)),UInt32(byteArrToUInt64(data1))));
+                }
+                i+=2;
             }else if(
                 cmdType == VM_CMD.CMD_GN_S
             ){

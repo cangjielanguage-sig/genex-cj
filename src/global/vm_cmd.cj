@@ -27,6 +27,7 @@ public enum VM_CMD{
 
     | CMD_PUSH_STR                           //入栈 字符串入栈(字符串以base64编码)
     | CMD_PUSH_RANGE                         //入栈 范围(用于生成指定范围内的字符)
+    | CMD_PUSH_NRANGE                        //入栈 范围(数值范围)
     | CMD_GENERATE                           //生成 根据前面的内容生成一次文本
     | CMD_GN_S                               //生成 根据生成数量的限定和前面的内容生成内容(生成后重新入栈)
     | CMD_JUMP                               //跳跃指定条数指令
@@ -51,6 +52,7 @@ public enum VM_CMD{
             case CMD_CALL => 8
             case CMD_STK_MERGE_S => 9
             case CMD_STK_MERGE_E => 10
+            case CMD_PUSH_NRANGE => 11
             case CMD_MAX => 0xff
         }
     }
@@ -67,6 +69,7 @@ public enum VM_CMD{
             case 8 => CMD_CALL
             case 9 => CMD_STK_MERGE_S
             case 10 => CMD_STK_MERGE_E
+            case 11 => CMD_PUSH_NRANGE
             case _ => CMD_MAX
         }
     }

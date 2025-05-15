@@ -33,6 +33,9 @@ public func execute(rtPrm:runtimeParam,ncmd:CmdBase){
         case VM_CMD.CMD_PUSH_RANGE => {=>
             rtPrm.i += cmdPushRange(rtPrm,ncmd);
         }
+        case VM_CMD.CMD_PUSH_NRANGE => {=>
+            rtPrm.i += cmdPushNRange(rtPrm,ncmd);
+        }
         case VM_CMD.CMD_GENERATE => {=>
             rtPrm.i += cmdGenerate(rtPrm,ncmd);
         }

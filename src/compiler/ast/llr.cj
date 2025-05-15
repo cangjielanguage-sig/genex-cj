@@ -23,6 +23,11 @@
 package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 
+public enum ENodeLLRMode{
+    | Comma // {,} 模式
+    | Tilde // {~} 模式
+}
+
 public class NodeLLR <: Expression{
     public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_LLR,sfn,gfn);
@@ -41,4 +46,5 @@ public class NodeLLR <: Expression{
     public var minLen:Int64 = 0;
     public var maxLen:Int64 = 0;
     public var lv:Option<Expression> = Option<Expression>.None;
+    public var mod:ENodeLLRMode = ENodeLLRMode.Comma
 };

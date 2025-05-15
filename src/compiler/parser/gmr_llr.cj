@@ -22,7 +22,7 @@
  */
 package genex.compiler.parser
 import genex.compiler.parser_param.{ ASTParam }
-import genex.compiler.ast.{ Expression,NodeLLR }
+import genex.compiler.ast.{ Expression,NodeLLR,ENodeLLRMode }
 import genex.compiler.semantics.{ semanticsLlr }
 import genex.compiler.generate.{ generateLlr }
 import genex.compiler.lex.{ Token,TokenType }
@@ -72,6 +72,22 @@ public func createLlr(psobj:ASTParam,lv:Expression):Option<Expression>{
                         eTmp.maxLen = tmp;
                     }
                 }
+            }else if(gmrObj.peekToken(tk) && tk.tkType == TokenType.GE_TIL && gmrObj.nextToken(tk)){// ~
+                eTmp.mod = ENodeLLRMode.Tilde // {~} 模式
+                if(gmrObj.peekToken(tk) && tk.tkType == TokenType.GE_NUM && gmrObj.nextToken(tk)){// Num
+                    max = UInt32.parse(u32string2String(tk.str))
+                    //指定 {num~num}
+                    if(min > max){
+                        let tmp:UInt32 = min;
+                        min = max;
+                        max = tmp;
+                    }
+                    eTmp.minLen = Int64(min);
+                    eTmp.maxLen = Int64(max);
+                }else{
+                    //错误 应该为数值
+                    psobj.errorMgr.pushError((Int64(tk.pos),3));
+                }
             }else{
                 //不报错，忽略
                 //{num} // 固定次数值
@@ -82,7 +98,7 @@ public func createLlr(psobj:ASTParam,lv:Expression):Option<Expression>{
             //错误 应该为数值
             psobj.errorMgr.pushError((eTmp.getPos(),3));
         }
-        if(!(tk.tkType == TokenType.GE_LBR && gmrObj.nextToken(tk))){
+        if(gmrObj.peekToken(tk) && !(tk.tkType == TokenType.GE_LBR && gmrObj.nextToken(tk))){
             //错误 {} 未封闭
             psobj.errorMgr.pushError((Int64(tk.pos),2));
         }

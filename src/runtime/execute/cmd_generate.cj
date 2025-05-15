@@ -25,8 +25,9 @@ import genex.runtime.param.{ runtimeParam }
 import genex.runtime.fun_mgr.{ FunType }
 import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase,CmdCall }
-import genex.utile.{ U32string,initU32str,TextRange }
+import genex.utile.{ U32string,initU32str,TextRange,pair }
 import std.collection.{ ArrayList }
+import std.math.{ floor }
 
 public func cmdGenerate(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     let tPtr:TypePtr = rtPrm.stack[rtPrm.stack.size - 1];rtPrm.stack.remove(at:rtPrm.stack.size - 1);//获取栈顶内容
@@ -42,6 +43,13 @@ public func cmdGenerate(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
             gStrData.add(dataPtr.getRangeChar(rtPrm.MaxChar,{idx:Int64=>
                 return rtPrm.random.randomIdx(UInt32(idx + 1 + rtPrm.i));
             }));
+        }
+    }else if(tPtr.ptype == PType.P_NumRange/*NumRange*/){
+        let dataPtr:(UInt32,UInt32) = (tPtr.ptr as pair).getOrThrow();
+        let min:Float32 = Float32(dataPtr[0])
+        let max:Float32 = Float32(dataPtr[1])
+        for(utf8Char in UInt32(floor(Float32(rtPrm.random.randomIdx(UInt32(rtPrm.i))) * (max - min) + min)).toString().toRuneArray()){
+            gStrData.add(UInt32(utf8Char))
         }
     }
     
