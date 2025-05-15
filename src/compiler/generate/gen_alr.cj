@@ -23,9 +23,10 @@
 package genex.compiler.generate
 import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Node,Expression,NodeType,NodeALR,NodeStr }
-import genex.utile.{ U32string }
-import genex.global.{ CmdCall }
+import genex.utile.{ U32string,u32string2String }
+import genex.global.{ CmdCall,CmdPushNRange,CmdBase,VM_CMD }
 import std.collection.{ ArrayList }
+import std.convert.{ Parsable }
 
 public func generateAlr(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeALR = (nd as NodeALR).getOrThrow();
@@ -37,6 +38,19 @@ public func generateAlr(astp:ASTParam,nd:Node,step:Int64){
             strv.add((nNode.mExpressions[i] as NodeStr).getOrThrow().value);
         }
     }
-    //插入一个函数执行指令
-    astp.cmdObj.append(CmdCall(strv.toArray()));
+
+    if(strv.size == 2){
+        // {~} 模式判定
+        let idx0V = u32string2String(strv[0])
+        let idx1V = u32string2String(strv[1])
+        if(!UInt32.tryParse(idx0V).isNone() && !UInt32.tryParse(idx1V).isNone()){
+            //数值范围入栈
+            astp.cmdObj.append(CmdPushNRange(UInt32.parse(idx0V),UInt32.parse(idx1V)));
+            //生成一次前面的内容
+            astp.cmdObj.append(CmdBase(VM_CMD.CMD_GENERATE));
+        }
+    }else{
+        //插入一个函数执行指令
+        astp.cmdObj.append(CmdCall(strv.toArray()));
+    }
 }

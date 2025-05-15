@@ -84,7 +84,13 @@ public func parse16(hex:String):Option<UInt64>{
     }
     return result;
 }
-
+public func uIntToU32Str(int:UInt64):U32string{
+    let arr:U32string = initU32str()
+    for(utf8Char in int.toString().toRuneArray()){
+        arr.add(UInt32(utf8Char))
+    }
+    return arr
+}
 
 // 适配 数值运算相关代码
 public func max<T>(lv:T,rv:T):T where T <: Greater<T>{
