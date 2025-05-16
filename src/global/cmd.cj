@@ -34,6 +34,10 @@ const ENDIAN:UInt8 = if(((0x04030201 & 0b11111111_00000000_00000000_00000000) ==
 }else{
     2u8/*大端序*/
 }
+@When[PLATFORM_BIT == "64"]
+const PlatformBit:Bool = true
+@When[PLATFORM_BIT == "32"]
+const PlatformBit:Bool = false
 
 //端序反转
 func reversalWordOrder(data:Array<Byte>,worldLen:Int64):Option<Array<Byte>>{
@@ -379,8 +383,8 @@ public class CmdManager{
                 let data0:Array<Byte> = cBase64.decode(list[i + 1]);
                 let data1:Array<Byte> = cBase64.decode(list[i + 2]);
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
-                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,8);
-                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,8);
+                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,if(PlatformBit){8}else{4});
+                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,if(PlatformBit){8}else{4});
                     if(!cacptr0.isNone() && !cacptr1.isNone()){
                         let v1 = byteArrToUInt64(cacptr0.getOrThrow());
                         let value1 = UInt32(byteArrToUInt64(cacptr0.getOrThrow()));
@@ -398,8 +402,8 @@ public class CmdManager{
                 let data0:Array<Byte> = cBase64.decode(list[i + 1]);
                 let data1:Array<Byte> = cBase64.decode(list[i + 2]);
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
-                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,8);
-                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,8);
+                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,if(PlatformBit){8}else{4});
+                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,if(PlatformBit){8}else{4});
                     if(!cacptr0.isNone() && !cacptr1.isNone()){
                         let v1 = byteArrToUInt64(cacptr0.getOrThrow());
                         let value1 = UInt32(byteArrToUInt64(cacptr0.getOrThrow()));
@@ -416,7 +420,7 @@ public class CmdManager{
             ){
                 let data0:Array<Byte> = cBase64.decode(list[i + 1]);
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
-                    let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,8);
+                    let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,if(PlatformBit){8}else{4});
                     if(!cacptr.isNone()){
                         vCmd.add(CmdJump(byteArrToUInt64(cacptr.getOrThrow())));
                     }
@@ -429,7 +433,7 @@ public class CmdManager{
             ){
                 let data0:Array<Byte> = cBase64.decode(list[i + 1]);
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
-                    let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,8);
+                    let cacptr:Option<Array<Byte>> = reversalWordOrder(data0,if(PlatformBit){8}else{4});
                     if(!cacptr.isNone()){
                         vCmd.add(CmdJpR(byteArrToUInt64(cacptr.getOrThrow())));
                     }
@@ -445,10 +449,10 @@ public class CmdManager{
                 let data2:Array<Byte> = cBase64.decode(list[i + 3]);
                 let data3:Array<Byte> = cBase64.decode(list[i + 4]);
                 if(ENDIAN == 2/*当前为大端序，将小端序编码翻转回大端序*/){
-                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,8);
-                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,8);
-                    let cacptr2:Option<Array<Byte>> = reversalWordOrder(data2,8);
-                    let cacptr3:Option<Array<Byte>> = reversalWordOrder(data3,8);
+                    let cacptr0:Option<Array<Byte>> = reversalWordOrder(data0,if(PlatformBit){8}else{4});
+                    let cacptr1:Option<Array<Byte>> = reversalWordOrder(data1,if(PlatformBit){8}else{4});
+                    let cacptr2:Option<Array<Byte>> = reversalWordOrder(data2,if(PlatformBit){8}else{4});
+                    let cacptr3:Option<Array<Byte>> = reversalWordOrder(data3,if(PlatformBit){8}else{4});
                     if(!cacptr0.isNone() && !cacptr1.isNone() && !cacptr2.isNone() && !cacptr3.isNone()){
                         vCmd.add(CmdJpGN(byteArrToUInt64(cacptr0.getOrThrow()),byteArrToUInt64(cacptr1.getOrThrow()),byteArrToUInt64(cacptr2.getOrThrow()),byteArrToUInt64(cacptr3.getOrThrow())));
                     }
