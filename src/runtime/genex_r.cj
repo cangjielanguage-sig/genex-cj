@@ -57,11 +57,6 @@ public class GenexR{
         this.seed = 0;
         this.runParam = runtimeParam(funs,this.cmd,seed,C_CHAR_MAX);
     }
-    /// @brief 创建执行对象
-    /// @param strCode 字节码
-    /// @param MaxCharv 最大字符范围
-    /// @param seedv 随机种子
-    
 
     /// @brief 根据内部指令生成随机数据
     /// @return 返回随机生成的数据
