@@ -25,7 +25,7 @@ import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Expression,NodeRoot }
 import genex.compiler.lex.{ Token }
 
-public func createRoot(psobj:ASTParam):Option<Expression>{
+protected func createRoot(psobj:ASTParam):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let root:NodeRoot = NodeRoot();
     let tk:Token = Token();

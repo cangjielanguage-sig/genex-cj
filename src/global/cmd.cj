@@ -148,12 +148,12 @@ func byteArrToUInt64(data:Array<Byte>):UInt64{
     }
 }
 
-open public class CmdBase{
-    public let cmdType:VM_CMD;
-    public init(tp:VM_CMD){
+open protected class CmdBase{
+    protected let cmdType:VM_CMD;
+    protected init(tp:VM_CMD){
         this.cmdType = tp;
     }
-    public open func convert2str():String{
+    protected open func convert2str():String{
         return this.getType2Str() + "~";
     };
     protected func getType2Str():String{
@@ -162,93 +162,93 @@ open public class CmdBase{
 };
 
 // ---- PUSH_STR
-public class CmdPushStr <: CmdBase{
-    public init(str:U32string){
+protected class CmdPushStr <: CmdBase{
+    protected init(str:U32string){
         super(VM_CMD.CMD_PUSH_STR);
         this.data = str;
     }
 
-    public let data:U32string;
+    protected let data:U32string;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(unicodeToByteArr(this.data)) + "~";
     }
 };
 // ---- PUSH_RANGE
-public class CmdPushRange <: CmdBase{
-    public init(trg:TextRange){
+protected class CmdPushRange <: CmdBase{
+    protected init(trg:TextRange){
         super(VM_CMD.CMD_PUSH_RANGE);
         this.data = trg;
     };
 
-    public let data:TextRange;
+    protected let data:TextRange;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(unicodeToByteArr(this.data.range2str())) + "~";
     }
 };
 // ---- PUSH_NRANGE
-public class CmdPushNRange <: CmdBase{
-    public init(low:UInt32,high:UInt32){
+protected class CmdPushNRange <: CmdBase{
+    protected init(low:UInt32,high:UInt32){
         super(VM_CMD.CMD_PUSH_NRANGE)
         this.data = (low,high);
     }
 
-    public let data:pair;
+    protected let data:pair;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[0]))) + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[1]))) + "~";
     }
 };
 // ---- CMD_GN_S
-public class CmdGnS <: CmdBase{
-    public init(low:UInt32,high:UInt32){
+protected class CmdGnS <: CmdBase{
+    protected init(low:UInt32,high:UInt32){
         super(VM_CMD.CMD_GN_S)
         this.data = (low,high);
     }
 
-    public let data:pair;
+    protected let data:pair;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[0]))) + "~" + cBase64.encode(uInt64ToByteArr(UInt64(this.data[1]))) + "~";
     }
 };
 // ---- CMD_JUMP
-public class CmdJump <: CmdBase{
-    public init(jump:UInt64){
+protected class CmdJump <: CmdBase{
+    protected init(jump:UInt64){
         super(VM_CMD.CMD_JUMP)
         this.data = jump;
     }
 
-    public let data:UInt64;
+    protected let data:UInt64;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(uInt64ToByteArr(this.data)) + "~";
     }
 };
 // ---- CMD_JP_R
-public class CmdJpR <: CmdBase{
-    public init(jump:UInt64){
+protected class CmdJpR <: CmdBase{
+    protected init(jump:UInt64){
         super(VM_CMD.CMD_JP_R)
         this.data = jump;
     }
 
-    public let data:UInt64;
+    protected let data:UInt64;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + cBase64.encode(uInt64ToByteArr(this.data)) + "~";
     }
 };
 // ---- CMD_JP_GN
-public class CmdJpGN <: CmdBase{
-    public init(id:UInt64,min:UInt64,max:UInt64,front:UInt64){
+protected class CmdJpGN <: CmdBase{
+    protected init(id:UInt64,min:UInt64,max:UInt64,front:UInt64){
         super(VM_CMD.CMD_JP_GN)
         this.data = [id,min,max,front]
     }
 
-    public let data:Array<UInt64>;
+    protected let data:Array<UInt64>;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         return this.getType2Str() + "~" + 
             cBase64.encode(uInt64ToByteArr(this.data[0])) + "~" + 
             cBase64.encode(uInt64ToByteArr(this.data[1])) + "~" + 
@@ -257,8 +257,8 @@ public class CmdJpGN <: CmdBase{
     }
 };
 // ---- PUSH_CALL
-public class CmdCall <: CmdBase{
-    public init(trg:Array<U32string>){
+protected class CmdCall <: CmdBase{
+    protected init(trg:Array<U32string>){
         super(VM_CMD.CMD_CALL)
         let tmpArr:ArrayList<U32string> = ArrayList<U32string>()
         for(e in trg){
@@ -267,9 +267,9 @@ public class CmdCall <: CmdBase{
         this.data = tmpArr.toArray()
     }
 
-    public let data:Array<U32string>;
+    protected let data:Array<U32string>;
 
-    public func convert2str():String{
+    protected func convert2str():String{
         let tmp:U32string = initU32str();
         for (element in this.data) {
             tmp.add(all:element)
@@ -281,42 +281,42 @@ public class CmdCall <: CmdBase{
 
 public class CmdManager{
     private let vCmd:ArrayList<CmdBase> = ArrayList<CmdBase>();
-    public init(){
+    protected init(){
     }
-    public init(strCode:String){
+    protected init(strCode:String){
         this.setStr2Data(strCode);
     }
 
-    public func replace(idx:Int64,cmd:CmdBase){
+    protected func replace(idx:Int64,cmd:CmdBase){
         this.vCmd[idx] = cmd;
     }
-    public func insert(idx:Int64,cmd:CmdBase){
+    protected func insert(idx:Int64,cmd:CmdBase){
         this.vCmd.add(cmd,at:idx)
     }
-    public func append(cmd:CmdBase){
+    protected func append(cmd:CmdBase){
         this.vCmd.add(cmd);
     }
-    public func pop(){
+    protected func pop(){
         this.vCmd.remove(at:this.vCmd.size - 1);
     }
-    public func remove(idx:Int64){
+    protected func remove(idx:Int64){
         this.vCmd.remove(at:idx);
     }
-    public func clear(){
+    protected func clear(){
         this.vCmd.clear()
     }
-    public func len():Int64{
+    protected func len():Int64{
         return this.vCmd.size;
     }
 
-    public func back():CmdBase{
+    protected func back():CmdBase{
         return this.vCmd[this.vCmd.size - 1];
     }
-    public func get(idx:Int64):CmdBase{
+    protected func get(idx:Int64):CmdBase{
         return this.vCmd[idx];
     }
 
-    public func getData2Str():String{
+    protected func getData2Str():String{
         var data:String = "";
         for(e in vCmd){
             data += e.convert2str();
@@ -324,7 +324,7 @@ public class CmdManager{
         //data.pop_back();//最后一个一定是 '~'，所以可以省略，不影响分割
         return CmdManager.compress(data);
     }
-    public func setStr2Data(strCode:String){
+    protected func setStr2Data(strCode:String){
         this.clear();
         let list:ArrayList<String>;
         var data:String = strCode;

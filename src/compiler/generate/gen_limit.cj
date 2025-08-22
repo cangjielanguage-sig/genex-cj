@@ -27,7 +27,7 @@ import genex.utile.{ U32string }
 import genex.global.{ VM_CMD,CmdBase,CmdGnS,CmdJpGN }
 import std.collection.{ ArrayList }
 
-public func generateLimit(astp:ASTParam,nd:Node,step:Int64){
+protected func generateLimit(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeLimit = (nd as NodeLimit).getOrThrow();
 
     let tmp:VM_CMD = astp.cmdObj.back().cmdType;

@@ -23,18 +23,18 @@
 package genex.utile
 import std.collection.ArrayList
 
-public class ErrorMgr<T,F> {
+protected class ErrorMgr<T,F> {
     private let errors:ArrayList<T> = ArrayList<T>()
     private let t2sFun:F
-    public init(fun:F) {
+    protected init(fun:F) {
         t2sFun = fun
     }
 
-    public func pushError(errInfo:T){
+    protected func pushError(errInfo:T){
         errors.add(errInfo)
     }
     
-    public func popError():Option<T>{
+    protected func popError():Option<T>{
         if(errors.size > 0){
             let tmp:T = errors[errors.size - 1]
             errors.remove(at:errors.size - 1)
@@ -44,11 +44,11 @@ public class ErrorMgr<T,F> {
         }
     }
 
-    public func haveError():Bool{
+    protected func haveError():Bool{
         return errors.size > 0
     }
 
-    public func getErrorInfo(errInfo:T):String{
+    protected func getErrorInfo(errInfo:T):String{
         let funTmp:Option<(errInfo:T)->String> = (t2sFun as (errInfo:T)->String)
         if(funTmp.isNone()){
             return ""
@@ -57,7 +57,7 @@ public class ErrorMgr<T,F> {
         }
     }
 
-    public func clear(){
+    protected func clear(){
         errors.clear()
     }
 }

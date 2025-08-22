@@ -27,7 +27,7 @@ import genex.compiler.semantics.{ semanticsMlr }
 import genex.compiler.generate.{ generateMlr }
 import genex.compiler.lex.{ Token,TokenType }
 
-public func createMlr(psobj:ASTParam):Option<Expression>{
+protected func createMlr(psobj:ASTParam):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeMLR = NodeMLR(semanticsMlr,generateMlr);
     var tk:Token = Token();

@@ -29,7 +29,7 @@ import genex.compiler.lex.{ Token,TokenType }
 import genex.utile.{ u32string2String }
 import std.convert.{ Parsable }
 
-public func createNum(psobj:ASTParam):Option<Expression>{
+protected func createNum(psobj:ASTParam):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeNum = NodeNum(semanticsNum,generateNum);
     let tk:Token = Token();

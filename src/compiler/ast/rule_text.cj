@@ -24,13 +24,13 @@ package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 import genex.utile.{ TextRange }
 
-public class NodeRuleText <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeRuleText <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_RTXT,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         //if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-1);}
         return super.execute(astp);
     }
-    public var mRtext:Option<TextRange> = Option<TextRange>.None;
+    protected var mRtext:Option<TextRange> = Option<TextRange>.None;
 };

@@ -26,7 +26,7 @@ import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase }
 import genex.utile.{ U32string,initU32str }
 
-public func cmdStkMergeE(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdStkMergeE(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     if(rtPrm.lstMergeStartIdx.size > 0 && rtPrm.stack.size > rtPrm.lstMergeStartIdx[rtPrm.lstMergeStartIdx.size - 1]){
         let step:Int64 = rtPrm.stack.size - rtPrm.lstMergeStartIdx[rtPrm.lstMergeStartIdx.size - 1];
         rtPrm.lstMergeStartIdx.remove(at:rtPrm.lstMergeStartIdx.size - 1);

@@ -24,12 +24,12 @@ package genex.compiler.parser_param
 import genex.global.{ CmdManager }
 import genex.utile.{ ErrorMgr }
 
-public type ErrorInfo = (/*pos*/Int64,/*errorType*/Int64);
+protected type ErrorInfo = (/*pos*/Int64,/*errorType*/Int64);
 type ErrorInfo2Str = (einfo:ErrorInfo)->String;
 
-public class ASTParam{
+protected class ASTParam{
     private var info2StrFun:ErrorInfo2Str;
-    public init(cmd:CmdManager,gmr:Any/*Parser*/,rule:String,dotMax:UInt32,RandomMaxLen:Int64,fun!:Option<ErrorInfo2Str> = None){
+    protected init(cmd:CmdManager,gmr:Any/*Parser*/,rule:String,dotMax:UInt32,RandomMaxLen:Int64,fun!:Option<ErrorInfo2Str> = None){
         this.cmdObj = cmd;
         this.gmrObj = gmr;
         this.dotMax = dotMax;
@@ -51,14 +51,14 @@ public class ASTParam{
         this.errorMgr = ErrorMgr<ErrorInfo,ErrorInfo2Str>(this.info2StrFun);
     }
 
-    public let gmrObj:Any/*Parser*/;
-    public let cmdObj:CmdManager;
+    protected let gmrObj:Any/*Parser*/;
+    protected let cmdObj:CmdManager;
 
-    public var blrCount:Int64 = 0;
+    protected var blrCount:Int64 = 0;
 
-    public var dotMax:UInt32;//. 最大能生成的字符值
-    public var randomMaxLen:Int64;//* + {*,} 最大能生成的数量
-    public let errorMgr:ErrorMgr<ErrorInfo,ErrorInfo2Str>;
+    protected var dotMax:UInt32;//. 最大能生成的字符值
+    protected var randomMaxLen:Int64;//* + {*,} 最大能生成的数量
+    protected let errorMgr:ErrorMgr<ErrorInfo,ErrorInfo2Str>;
     //状态重置
-    public func reset(){ this.errorMgr.clear();this.cmdObj.clear();this.blrCount = 0; }
+    protected func reset(){ this.errorMgr.clear();this.cmdObj.clear();this.blrCount = 0; }
 }

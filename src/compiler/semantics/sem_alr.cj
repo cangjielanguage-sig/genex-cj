@@ -24,7 +24,7 @@ package genex.compiler.semantics
 import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Node }
 
-public func semanticsAlr(astp:ASTParam,nd:Node):Bool{
+protected func semanticsAlr(astp:ASTParam,nd:Node):Bool{
     
     return true;
 }

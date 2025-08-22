@@ -27,7 +27,7 @@ import genex.compiler.semantics.{ semanticsStr }
 import genex.compiler.generate.{ generateStr }
 import genex.compiler.lex.{ Token,TokenType }
 
-public func createStr(psobj:ASTParam):Option<Expression>{
+protected func createStr(psobj:ASTParam):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeStr = NodeStr(semanticsStr,generateStr);
     let tk:Token = Token();

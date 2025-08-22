@@ -38,15 +38,15 @@ type InfixParserFn = (astp:ASTParam,lv:Expression)->Option<Expression>;
 type PostfixParserFn = (astp:ASTParam,lv:Expression)->Option<Expression>;
 
 // ———————————————————————————————————————————————————————————— map映射
-public var M_PREFIX_PARSER_FN_CALL:HashMap<UInt8,PrefixParserFn> = HashMap<UInt8,PrefixParserFn>();
-public var M_INFIX_PARSER_FN_CALL:HashMap<UInt8,InfixParserFn> = HashMap<UInt8,InfixParserFn>();
-public var M_POSTFIX_PARSER_FN_CALL:HashMap<UInt8,PostfixParserFn> = HashMap<UInt8,PostfixParserFn>();
+protected var M_PREFIX_PARSER_FN_CALL:HashMap<UInt8,PrefixParserFn> = HashMap<UInt8,PrefixParserFn>();
+protected var M_INFIX_PARSER_FN_CALL:HashMap<UInt8,InfixParserFn> = HashMap<UInt8,InfixParserFn>();
+protected var M_POSTFIX_PARSER_FN_CALL:HashMap<UInt8,PostfixParserFn> = HashMap<UInt8,PostfixParserFn>();
 
 
 // ———————————————————————————————————————————————————————————— 分析主体
 
 
-public class Parser{
+protected class Parser{
     private var nowIdx:Int64 = 0;
     private var tks:Array<Token> = [];
     private var tksLen:Int64 = 0;
@@ -55,7 +55,7 @@ public class Parser{
     private func getASTParam():Option<ASTParam>{
         return this.astParam;
     }
-    public init(cmd:CmdManager,rule:U32string){
+    protected init(cmd:CmdManager,rule:U32string){
         let lex:Lexer = Lexer();
         let len:Int64 = rule.size;
         for(i in 0..len){
@@ -98,7 +98,7 @@ public class Parser{
             ]);
         }
     }
-    public func reset(){
+    protected func reset(){
         this.tks = [];
         this.nowIdx = 0;
         this.tksLen = 0;
@@ -106,11 +106,11 @@ public class Parser{
     }
 
     //获取分析过程中是否存在错误
-    public func haveError():Bool{
+    protected func haveError():Bool{
         return this.astParam?.errorMgr.haveError() ?? false;
     }
     //获取错误值
-    public func getError():Option<ErrorInfo>{
+    protected func getError():Option<ErrorInfo>{
         let tmp:Option<ErrorInfo> = this.astParam?.errorMgr.popError() ?? None;
         if(!tmp.isNone()){
             return (tmp.getOrThrow()[0],tmp.getOrThrow()[1])
@@ -119,14 +119,14 @@ public class Parser{
         }
     }
     //获取错误文本
-    public func getErrorInfo():Option<String>{
+    protected func getErrorInfo():Option<String>{
         let eTmp:Option<ErrorInfo> = this.astParam?.errorMgr.popError() ?? None
         if(!eTmp.isNone()){
             return this.astParam?.errorMgr.getErrorInfo(eTmp.getOrThrow()) ?? None;
         }
         return None
     }
-    public func peekToken(tk:Token,addidx!:Int64 = 1):Bool{
+    protected func peekToken(tk:Token,addidx!:Int64 = 1):Bool{
         let nidx:Int64 = this.nowIdx + addidx - 1;
         if(nidx >= 0 && nidx < this.tksLen){
             tk.tkType = this.tks[nidx].tkType
@@ -139,7 +139,7 @@ public class Parser{
         tk.pos = 0
         return false;
     }
-    public func nextToken(tk:Token):Bool{
+    protected func nextToken(tk:Token):Bool{
         if(this.nowIdx >= 0 && this.nowIdx < this.tksLen){
             tk.tkType = this.tks[this.nowIdx].tkType
             tk.str = this.tks[this.nowIdx].str
@@ -153,7 +153,7 @@ public class Parser{
         return false;
     }
     //表达式分析函数
-    public func parserExpression(prec!:Precedence = Precedence.P_LOWEST):Option<Expression>{
+    protected func parserExpression(prec!:Precedence = Precedence.P_LOWEST):Option<Expression>{
         var tkTmp:Token = Token();
         var expTmp:Option<Expression>;
         //1.预读一个token，并且根据此token获取前缀表达式
@@ -185,7 +185,7 @@ public class Parser{
         }
         return None; 
     }
-    public func generateAST(astparam:ASTParam):Option<NodeRoot>{
+    protected func generateAST(astparam:ASTParam):Option<NodeRoot>{
         this.astParam = astparam;
         //重置参数状态
         this.astParam?.reset();

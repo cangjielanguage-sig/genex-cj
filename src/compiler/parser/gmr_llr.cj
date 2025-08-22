@@ -29,7 +29,7 @@ import genex.compiler.lex.{ Token,TokenType }
 import genex.utile.{ u32string2String }
 import std.convert.{ Parsable }
 
-public func createLlr(psobj:ASTParam,lv:Expression):Option<Expression>{
+protected func createLlr(psobj:ASTParam,lv:Expression):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeLLR = NodeLLR(semanticsLlr,generateLlr);
     eTmp.lv = lv;

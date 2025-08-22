@@ -29,7 +29,7 @@ import genex.utile.{ U32string,initU32str,TextRange,pair,uIntToU32Str }
 import std.collection.{ ArrayList }
 import std.math.{ floor }
 
-public func cmdGnS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdGnS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     let tPtr:TypePtr = rtPrm.stack[rtPrm.stack.size - 1];rtPrm.stack.remove(at:rtPrm.stack.size - 1);//获取栈顶内容
 
     let minMax:pair = (ncmd as CmdGnS).getOrThrow().data;

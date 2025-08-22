@@ -24,7 +24,7 @@ package genex.compiler.ast
 import genex.compiler.lex.{ TokenType }
 import genex.compiler.parser_param.{ ASTParam }
 
-public enum NodeType{
+protected enum NodeType{
     //保留节点
     | NODE_ROOT      //根节点
     //值节点
@@ -41,7 +41,7 @@ public enum NodeType{
     //调用表达式
     | NODE_ALR        //<>
 
-    public const static func e2Num(tk:NodeType):UInt8{
+    protected const static func e2Num(tk:NodeType):UInt8{
         return match (tk) {
             case NODE_ROOT => 0u8
             case NODE_CSTR => 1u8
@@ -56,7 +56,7 @@ public enum NodeType{
             case NODE_ALR => 10u8
         }
     }
-    public const static func num2e(num:UInt8):NodeType{
+    protected const static func num2e(num:UInt8):NodeType{
         return match (num) {
             case 0u8 => NODE_ROOT
             case 1u8 => NODE_CSTR
@@ -71,16 +71,16 @@ public enum NodeType{
             case _ => NODE_ALR
         }
     }
-    public operator func ==(right:NodeType):Bool{
+    protected operator func ==(right:NodeType):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:NodeType):Bool{
+    protected operator func !=(right:NodeType):Bool{
         return e2Num(this) != e2Num(right);
     }
 };
 
 // ———————————————————————————————————————————————————————————— 优先级
-public enum Precedence{
+protected enum Precedence{
     | P_LOWEST
 
     | P_BML      //() [] <>
@@ -90,7 +90,7 @@ public enum Precedence{
     
     | P_MAX
 
-    public const static func e2Num(tk:Precedence):UInt8{
+    protected const static func e2Num(tk:Precedence):UInt8{
         return match (tk) {
             case P_LOWEST => 0u8
             case P_BML => 1u8
@@ -100,7 +100,7 @@ public enum Precedence{
             case P_MAX => 5u8
         }
     }
-    public const static func num2e(num:UInt8):Precedence{
+    protected const static func num2e(num:UInt8):Precedence{
         return match (num) {
             case 0u8 => P_LOWEST
             case 1u8 => P_BML
@@ -110,15 +110,15 @@ public enum Precedence{
             case _ => P_MAX
         }
     }
-    public operator func ==(right:Precedence):Bool{
+    protected operator func ==(right:Precedence):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func <(right:Precedence):Bool{
+    protected operator func <(right:Precedence):Bool{
         return e2Num(this) < e2Num(right);
     }
 };
 
-public func tokentypeToPrecedence(tktp:TokenType):Precedence{
+protected func tokentypeToPrecedence(tktp:TokenType):Precedence{
     return match (tktp)
     {
         case TokenType.GE_ABL => Precedence.P_BML//# <> #
@@ -135,36 +135,36 @@ public func tokentypeToPrecedence(tktp:TokenType):Precedence{
 }
 
 // ———————————————————————————————————————————————————————————— 节点
-open public class Node{
+open protected class Node{
     private let ndType:NodeType;
     private var pos:Int64 = 0;
 
-    public init(typev:NodeType){
+    protected init(typev:NodeType){
         this.ndType = typev;
     }
-    public func setPos(pos:Int64){ this.pos = pos; };
-    public func getPos():Int64{ return this.pos; };
-    public func getType():NodeType{ return this.ndType; };
-    public open func execute(astp:ASTParam):Int64{ return 0; };
+    protected func setPos(pos:Int64){ this.pos = pos; };
+    protected func getPos():Int64{ return this.pos; };
+    protected func getType():NodeType{ return this.ndType; };
+    protected open func execute(astp:ASTParam):Int64{ return 0; };
 };
 
 
 // 节点 - 表达式 - 生成中间代码
-public type GenerateFn = (astp:ASTParam,nd:Node,step:Int64)->Unit;
+protected type GenerateFn = (astp:ASTParam,nd:Node,step:Int64)->Unit;
 // 节点 - 表达式 - 语义分析
-public type SemanticsFn = (astp:ASTParam,nd:Node)->Bool;
+protected type SemanticsFn = (astp:ASTParam,nd:Node)->Bool;
 
 //节点 - 表达式
-open public class Expression <: Node{
+open protected class Expression <: Node{
     protected let gfn:Option<GenerateFn>;
     protected let sfn:Option<SemanticsFn>;
-    public init(typev:NodeType ,sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+    protected init(typev:NodeType ,sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(typev);
         this.sfn = sfn;
         this.gfn = gfn;
     }
     //执行此函数之前，应该确保语法分析正确（即所有节点子节点内容有效）
-    public open func execute(astp:ASTParam):Int64 {
+    protected open func execute(astp:ASTParam):Int64 {
         if(!this.gfn.isNone() && !this.sfn.isNone()){
             if(this.sfn.getOrThrow()(astp,this)){
                 this.gfn.getOrThrow()(astp,this,0);

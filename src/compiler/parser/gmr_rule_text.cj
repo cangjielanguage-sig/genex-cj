@@ -29,7 +29,7 @@ import genex.compiler.lex.{ Token,TokenType }
 import genex.utile.{ TextRange }
 import genex.config.{ C_CHAR_MAX }
 
-public func createRuleText(psobj:ASTParam):Option<Expression>{
+protected func createRuleText(psobj:ASTParam):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeRuleText = NodeRuleText(semanticsRuleText,generateRuleText);
     let tk:Token = Token();

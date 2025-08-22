@@ -28,7 +28,7 @@ import genex.global.{ CmdBase,CmdCall }
 import genex.utile.{ U32string,initU32str }
 import std.collection.{ ArrayList }
 
-public func cmdCall(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdCall(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     let tmpData:CmdCall = (ncmd as CmdCall).getOrThrow();
 
     var callResult:U32string = initU32str();

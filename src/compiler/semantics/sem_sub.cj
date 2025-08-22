@@ -24,7 +24,7 @@ package genex.compiler.semantics
 import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Node,NodeSub,NodeType }
 
-public func semanticsSub(astp:ASTParam,nd:Node):Bool{
+protected func semanticsSub(astp:ASTParam,nd:Node):Bool{
     /*//以下代码仅作示例，内容含义无需深究
     let nNode:NodeSub = (nd as NodeSub).getOrThrow();
     if(

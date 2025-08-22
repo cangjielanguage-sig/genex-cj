@@ -28,10 +28,10 @@ import genex.runtime.type_ptr.{ TypePtr }
 
 public type FunType = (stk:ArrayList<TypePtr>,param:ArrayList<U32string>,rand:(seed:Int64)->Float64)->U32string;
 
-public class FunMgr{
+protected class FunMgr{
     private let funMap:HashMap<String , FunType > = HashMap<String , FunType >();
 
-    public func registerFun(funName:U32string,fun:FunType,mandatory!:Bool = false):Bool{
+    protected func registerFun(funName:U32string,fun:FunType,mandatory!:Bool = false):Bool{
         let funNameTmp:String = u32string2String(funName)
         if(mandatory){
             this.funMap.add(funNameTmp,fun);
@@ -44,21 +44,21 @@ public class FunMgr{
             return true;
         }
     }
-    public func unRegisterFun(funName:U32string){
+    protected func unRegisterFun(funName:U32string){
         this.funMap.remove(u32string2String(funName));
     }
-    public func clear(){
+    protected func clear(){
         this.funMap.clear()
     }
 
-    public func haveFun(funName:U32string):Bool{
+    protected func haveFun(funName:U32string):Bool{
         if(this.funMap.contains(u32string2String(funName))){
             return true;
         }else{
             return false;
         }
     }
-    public func getFun(funName:U32string):?FunType{
+    protected func getFun(funName:U32string):?FunType{
         return this.funMap.get(u32string2String(funName));
     }
 };

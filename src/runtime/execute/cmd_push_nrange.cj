@@ -26,7 +26,7 @@ import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase,CmdPushNRange }
 import genex.utile.{ TextRange }
 
-public func cmdPushNRange(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdPushNRange(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     rtPrm.stack.add(TypePtr(PType.P_NumRange,(ncmd as CmdPushNRange).getOrThrow().data));
     return 1;
 }

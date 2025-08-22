@@ -27,7 +27,7 @@ import genex.compiler.semantics.{ semanticsOr }
 import genex.compiler.generate.{ generateOr }
 import genex.compiler.lex.{ Token,TokenType }
 
-public func createOr(psobj:ASTParam,lv:Expression):Option<Expression>{
+protected func createOr(psobj:ASTParam,lv:Expression):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeOr = NodeOr(semanticsOr,generateOr);
     eTmp.lv = lv;

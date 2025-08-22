@@ -25,7 +25,7 @@ import genex.config.{ VMruntimeRANGE }
 import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase,VM_CMD }
 
-public func execute(rtPrm:runtimeParam,ncmd:CmdBase){
+protected func execute(rtPrm:runtimeParam,ncmd:CmdBase){
     match (ncmd.cmdType){
         case VM_CMD.CMD_PUSH_STR => {=>
             rtPrm.i += cmdPushStr(rtPrm,ncmd);
@@ -67,7 +67,7 @@ public func execute(rtPrm:runtimeParam,ncmd:CmdBase){
     }()
 }
 
-public func exeRun(rtPrm:runtimeParam){
+protected func exeRun(rtPrm:runtimeParam){
     let len:VMruntimeRANGE = rtPrm.cmd.len();
     while(rtPrm.i < len && !rtPrm.m_fatalError){
         execute(rtPrm,rtPrm.cmd.get(rtPrm.i));

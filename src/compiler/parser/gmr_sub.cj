@@ -27,7 +27,7 @@ import genex.compiler.semantics.{ semanticsSub }
 import genex.compiler.generate.{ generateSub }
 import genex.compiler.lex.{ Token,TokenType }
 
-public func createSub(psobj:ASTParam,lv:Expression):Option<Expression>{
+protected func createSub(psobj:ASTParam,lv:Expression):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeSub = NodeSub(semanticsSub,generateSub);
     eTmp.lv = lv;

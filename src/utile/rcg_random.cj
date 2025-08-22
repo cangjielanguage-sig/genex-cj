@@ -31,19 +31,19 @@ private func rcgFun(seed:UInt32,index:UInt32,multiplier!:UInt32 = 1664525,increm
     return Float64(tmp) /*% modulus*/;
 }
 
-public class RcgRandom{
+protected class RcgRandom{
     private let  seed:UInt32;
     private var idx:Int32 = -1;
     private let max:UInt32 = 0b01111111_11111111_11111111_11111111u32
 
-    public init() {
+    protected init() {
         this.seed = 0
     }
-    public init(seed:UInt32) {
+    protected init(seed:UInt32) {
         this.seed = seed
     }
 
-    public func random():Float64{
+    protected func random():Float64{
         this.idx++;
         let tmp:Float64 = rcgFun(seed,UInt32(idx)) / Float64(max);
         if(tmp > 0.995){
@@ -55,7 +55,7 @@ public class RcgRandom{
         }
     }
 
-    public func setIdx(idxValue:UInt32):Bool{
+    protected func setIdx(idxValue:UInt32):Bool{
         if(idxValue == 0){
             this.idx = -1i32;
         }else{
@@ -64,11 +64,11 @@ public class RcgRandom{
         return true
     }
 
-    public func reset(){
+    protected func reset(){
         this.idx = -1;
     }
 
-    public func randomIdx(idxValue:UInt32):Float64{
+    protected func randomIdx(idxValue:UInt32):Float64{
         let tmp:Float64 = rcgFun(seed,idxValue) / Float64(max);
         if(tmp > 0.995){
             return 1.0

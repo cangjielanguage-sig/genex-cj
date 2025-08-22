@@ -24,7 +24,7 @@ package genex.compiler.generate
 import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Node,Expression,NodeSub,NodeRuleText }
 
-public func generateSub(astp:ASTParam,nd:Node,step:Int64){
+protected func generateSub(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeSub = (nd as NodeSub).getOrThrow();
 
     // - 部分仅生成上层 [] 的依赖数据，实际转为指令由上层 [] 进行

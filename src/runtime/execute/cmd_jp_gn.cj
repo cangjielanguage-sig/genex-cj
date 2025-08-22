@@ -29,7 +29,7 @@ import genex.utile.{ U32string,initU32str,TextRange,pair }
 import std.collection.{ ArrayList }
 import std.math.{ floor }
 
-public func cmdJpGn(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdJpGn(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     let idMinMaxJp:Array<UInt64> = (ncmd as CmdJpGN).getOrThrow().data;
     
     var count:?Int64 = rtPrm.jumpTable.get(Int64(idMinMaxJp[0]));

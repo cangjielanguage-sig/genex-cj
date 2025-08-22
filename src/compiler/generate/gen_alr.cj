@@ -28,7 +28,7 @@ import genex.global.{ CmdCall,CmdPushNRange,CmdBase,VM_CMD }
 import std.collection.{ ArrayList }
 import std.convert.{ Parsable }
 
-public func generateAlr(astp:ASTParam,nd:Node,step:Int64){
+protected func generateAlr(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeALR = (nd as NodeALR).getOrThrow();
 
     //生成函数调用命令

@@ -25,14 +25,16 @@ import std.collection.{ ArrayList,HashMap }
 import std.core.{ Greater,Less }
 
 // 适配 字符串相关代码
+
+// @brief UTF-32 字符串
 public type U32string = ArrayList<UInt32>
-public func initU32str():U32string {
+protected func initU32str():U32string {
     return ArrayList<UInt32>([])
 }
-public type Char32 = UInt32
-public type Char = Int8
+protected type Char32 = UInt32
+protected type Char = Int8
 
-public func split(str:U32string,delimiter:Char32):Array<U32string>{
+protected func split(str:U32string,delimiter:Char32):Array<U32string>{
     let vec:ArrayList<U32string> = ArrayList<U32string>();
     var start:Int64 = 0;  
     var end:Int64 = 0;
@@ -51,6 +53,12 @@ public func split(str:U32string,delimiter:Char32):Array<U32string>{
     }
     return vec.toArray();
 }
+/**
+* @brief 将UTF-32字符串转换为UTF-8
+* @param str U32字符串
+* @return 仓颉字符串
+* @exception 若处于仓颉无法处理的范围将抛出异常
+*/
 public func u32string2String(str:U32string):String{
     var tmp:String = "";
     for(element in str){
@@ -58,6 +66,11 @@ public func u32string2String(str:U32string):String{
     }
     return tmp;
 }
+/**
+* @brief 将仓颉字符串转换为UTF-32
+* @param str 仓颉字符串
+* @return U32字符串
+*/
 public func string2U32string(str:String):U32string{
     let tmp:U32string = initU32str();
     for(e in str.toRuneArray()){
@@ -65,7 +78,7 @@ public func string2U32string(str:String):U32string{
     }
     return tmp;
 }
-public func parse16(hex:String):Option<UInt64>{
+protected func parse16(hex:String):Option<UInt64>{
     var result:UInt64 = 0;
     let hexDigitMap:HashMap<Rune, UInt64> = HashMap<Rune, UInt64>([
         (r"0", 0), (r"1", 1), (r"2", 2),(r"3", 3), (r"4", 4), (r"5", 5),(r"6", 6), (r"7", 7), (r"8", 8),
@@ -84,7 +97,7 @@ public func parse16(hex:String):Option<UInt64>{
     }
     return result;
 }
-public func uIntToU32Str(int:UInt64):U32string{
+protected func uIntToU32Str(int:UInt64):U32string{
     let arr:U32string = initU32str()
     for(utf8Char in int.toString().toRuneArray()){
         arr.add(UInt32(utf8Char))
@@ -93,14 +106,14 @@ public func uIntToU32Str(int:UInt64):U32string{
 }
 
 // 适配 数值运算相关代码
-public func max<T>(lv:T,rv:T):T where T <: Greater<T>{
+protected func max<T>(lv:T,rv:T):T where T <: Greater<T>{
     if(lv > rv){
         return lv
     }else{
         return rv
     }
 }
-public func min<T>(lv:T,rv:T):T where T <: Less<T>{
+protected func min<T>(lv:T,rv:T):T where T <: Less<T>{
     if(lv < rv){
         return lv
     }else{

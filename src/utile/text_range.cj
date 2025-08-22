@@ -25,7 +25,7 @@ import genex.config.{ C_CHAR_MAX }
 import std.collection.{ ArrayList }
 import std.math.{ floor }
 
-public type pair = (UInt32 , UInt32)
+protected type pair = (UInt32 , UInt32)
 
 func getRangeState(lv:pair,rv:pair,connect!:Bool = false):Int8{
     if(
@@ -99,35 +99,35 @@ func bubbleSortAndStr2Arr(a:U32string):ArrayList<pair>{
     return rangeTmp
 }
 
-public class TextRange{
+protected class TextRange{
     //始终表达的意思是：有效的随机区域范围
     private var range:ArrayList<pair> = ArrayList<pair>()
 
     //默认构造函数默认为全域
-    public init() {
+    protected init() {
         range = ArrayList<pair>([(0u32,C_CHAR_MAX)])
     }
-    public init(startv:Char32,endv:Char32) {
+    protected init(startv:Char32,endv:Char32) {
         range = ArrayList<pair>([(startv,endv)])
     }
-    public init(endv:Char32) {
+    protected init(endv:Char32) {
         range = ArrayList<pair>([(0u32,endv)])
     }
-    public init(str:U32string) {
+    protected init(str:U32string) {
         let tmpStr:U32string = str.clone()
         range = bubbleSortAndStr2Arr(tmpStr)
     }
-    public init(range:Array<pair>) {
+    protected init(range:Array<pair>) {
         this.range = ArrayList<pair>(range/*.clone()*/)
     }
-    public init(range:ArrayList<pair>) {
+    protected init(range:ArrayList<pair>) {
         this.range = range/*.clone()*/
     }
-    public init(obj:TextRange) {
+    protected init(obj:TextRange) {
         this.range = obj.range.clone()
     }
 
-    public func getRangeChar(maxValue:Char32,randFun:(idx:Int64)->Float64):Char32{
+    protected func getRangeChar(maxValue:Char32,randFun:(idx:Int64)->Float64):Char32{
         if(this.range.size == 0 || this.range[0][0] > maxValue){
             return 0
         }
@@ -150,12 +150,12 @@ public class TextRange{
     }
 
     // 获取最大最小值
-    public func isNull(maxValue:Char32):Bool{
+    protected func isNull(maxValue:Char32):Bool{
         return this.range.size == 0 || this.range[0][0] > maxValue
     }
 
     // 获取字符化的范围描述文本
-    public func range2str():U32string{
+    protected func range2str():U32string{
         let tmp:U32string = initU32str()
         for (e in range) {
             tmp.add(e[0])
@@ -167,7 +167,7 @@ public class TextRange{
     }
 
     // 获取字符化的范围描述文本
-    public func str2range(data:U32string){
+    protected func str2range(data:U32string){
         this.range = ArrayList<pair>()
         let vdata:ArrayList<U32string>
         vdata = ArrayList<U32string>(split(data,0x2C/*','*/))
@@ -183,7 +183,7 @@ public class TextRange{
         }
     }
 
-    public operator func +(rhs:TextRange){
+    protected operator func +(rhs:TextRange){
         var lidx:Int64 = 0
         var ridx:Int64 = 0
         var lLen:Int64 = this.range.size
@@ -259,7 +259,7 @@ public class TextRange{
         }
         return TextRange(rangeTmp)
     }
-    public operator func -(rhs:TextRange){
+    protected operator func -(rhs:TextRange){
         var ridx:Int64 = 0
         var rLen:Int64 = rhs.range.size
         let rangeTmp:ArrayList<pair> = this.range.clone()
@@ -283,7 +283,7 @@ public class TextRange{
         }
         return TextRange(rangeTmp)
     }
-    public operator func &(rhs:TextRange){
+    protected operator func &(rhs:TextRange){
         var haveL:Bool = false
         var haveH:Bool = false
         var low:Char32 = 0x0
@@ -308,7 +308,7 @@ public class TextRange{
             return TextRange([])
         }
     }
-    public operator func !(){
+    protected operator func !(){
         let rangeTmp:ArrayList<pair> = ArrayList<pair>()
         var nowStart:Char32 = 0x0
         for (it in this.range) {

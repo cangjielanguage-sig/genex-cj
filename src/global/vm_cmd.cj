@@ -22,7 +22,7 @@
  */
 package genex.global
 
-public enum VM_CMD{
+protected enum VM_CMD{
     | CMD_UNKNOWN
 
     | CMD_PUSH_STR                           //入栈 字符串入栈(字符串以base64编码)
@@ -39,7 +39,7 @@ public enum VM_CMD{
 
     | CMD_MAX
 
-    public const static func e2num(e:VM_CMD):UInt8{
+    protected const static func e2num(e:VM_CMD):UInt8{
         return match (e) {
             case CMD_UNKNOWN => 0
             case CMD_PUSH_STR => 1
@@ -56,7 +56,7 @@ public enum VM_CMD{
             case CMD_MAX => 0xff
         }
     }
-    public const static func num2e(e:UInt8):VM_CMD{
+    protected const static func num2e(e:UInt8):VM_CMD{
         return match (e) {
             case 0 => CMD_UNKNOWN
             case 1 => CMD_PUSH_STR
@@ -73,7 +73,7 @@ public enum VM_CMD{
             case _ => CMD_MAX
         }
     }
-    public operator func ==(right:VM_CMD):Bool{
+    protected operator func ==(right:VM_CMD):Bool{
         return e2num(this) == e2num(right);
     }
 };

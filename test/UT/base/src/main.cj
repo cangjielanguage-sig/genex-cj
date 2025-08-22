@@ -2,13 +2,8 @@ package genexTest
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import genex.compiler.lex.*
-import genex.utile.{ RcgRandom,cBase64,TextRange,string2U32string,u32string2String,U32string,initU32str }
+import genex.*
 import std.collection.{ ArrayList }
-import genex.global.{CmdBase,VM_CMD,CmdManager}
-import genex.compiler.{ GenexC }
-import genex.runtime.{ GenexR }
-import genex.runtime.type_ptr.{TypePtr }
 
 
 @Test

@@ -27,7 +27,7 @@ import genex.utile.{ U32string,TextRange }
 import genex.global.{ VM_CMD,CmdBase,CmdPushRange}
 import std.collection.{ ArrayList }
 
-public func generateMlr(astp:ASTParam,nd:Node,step:Int64){
+protected func generateMlr(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeMLR = (nd as NodeMLR).getOrThrow();
 
     var tmp:TextRange = TextRange([]);

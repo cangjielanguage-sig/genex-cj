@@ -27,7 +27,7 @@ import genex.utile.{ U32string,TextRange }
 import genex.global.{ VM_CMD,CmdBase,CmdPushRange}
 import std.collection.{ ArrayList }
 
-public func generateRuleText(astp:ASTParam,nd:Node,step:Int64){
+protected func generateRuleText(astp:ASTParam,nd:Node,step:Int64){
     //let nNode:nodeRuleText = nd as nodeRuleText;
     //范围入栈
     astp.cmdObj.append(CmdPushRange((nd as NodeRuleText).getOrThrow().mRtext.getOrThrow()));

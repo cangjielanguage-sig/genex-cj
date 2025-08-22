@@ -24,7 +24,7 @@ package genex.runtime.execute
 import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase }
 
-public func cmdStkMergeS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdStkMergeS(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     //记录起始点尺寸
     rtPrm.lstMergeStartIdx.add(rtPrm.stack.size);
     return 1;

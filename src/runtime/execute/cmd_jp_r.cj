@@ -24,7 +24,7 @@ package genex.runtime.execute
 import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase,CmdJpR }
 
-public func cmdJpR(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdJpR(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     return if(rtPrm.random.randomIdx(UInt32(rtPrm.i)) >= 0.5){
         Int64((ncmd as CmdJpR).getOrThrow().data)
     }else{

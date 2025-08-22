@@ -24,7 +24,7 @@ package genex.compiler.lex
 import genex.utile.{ Char32,U32string,initU32str,parse16 }
 import std.collection.{ ArrayList }
 
-public enum TokenType {
+protected enum TokenType {
     | GE_ADD             // +
     | GE_MUL             // *
     | GE_QUE             // ?
@@ -52,7 +52,7 @@ public enum TokenType {
     | GE_NUM             // 数值
     | GE_ERROR           // ERROR
 
-    public const static func e2Num(tk:TokenType):UInt8{
+    protected const static func e2Num(tk:TokenType):UInt8{
         return match (tk) {
             case GE_ADD => 0u8
             case GE_MUL => 1u8
@@ -82,7 +82,7 @@ public enum TokenType {
             case _ => 25u8
         }
     }
-    public const static func num2e(num:UInt8):TokenType{
+    protected const static func num2e(num:UInt8):TokenType{
         return match (num) {
             case 0u8 => GE_ADD
             case 1u8 => GE_MUL
@@ -112,21 +112,21 @@ public enum TokenType {
             case _ => GE_ERROR
         }
     }
-    public operator func ==(right:TokenType):Bool{
+    protected operator func ==(right:TokenType):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:TokenType):Bool{
+    protected operator func !=(right:TokenType):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 
-public enum LexInputState {
+protected enum LexInputState {
     | Literal   //字面量
     | Escape    //转义字符
     | Escape16  //转义16进制
     | Initial   //输出开始
 
-    public const static func e2Num(e:LexInputState):UInt8{
+    protected const static func e2Num(e:LexInputState):UInt8{
         return match (e) {
             case Literal => 0u8
             case Escape => 1u8
@@ -134,7 +134,7 @@ public enum LexInputState {
             case _ => 3u8
         }
     }
-    public const static func num2e(num:UInt8):LexInputState{
+    protected const static func num2e(num:UInt8):LexInputState{
         return match (num) {
             case 0u8 => Literal
             case 1u8 => Escape
@@ -142,22 +142,22 @@ public enum LexInputState {
             case _ => Initial
         }
     }
-    public operator func ==(right:LexInputState):Bool{
+    protected operator func ==(right:LexInputState):Bool{
         return e2Num(this) == e2Num(right);
     }
 }
 
-public class Token {
-    public var tkType:TokenType
-    public var str:U32string
-    public var pos:UInt64
+protected class Token {
+    protected var tkType:TokenType
+    protected var str:U32string
+    protected var pos:UInt64
 
-    public init(tkType: TokenType, str: U32string, pos:UInt64) {
+    protected init(tkType: TokenType, str: U32string, pos:UInt64) {
         this.tkType = tkType
         this.str = str
         this.pos = pos
     }
-    public init(){
+    protected init(){
         this.tkType = TokenType.GE_ERROR
         this.str = initU32str()
         this.pos = 0
@@ -279,7 +279,7 @@ func isHexChar(char:Char32):Bool{
     return false
 }
 
-public class Lexer{
+protected class Lexer{
     private var state:LexInputState = LexInputState.Initial;
     private let cache:U32string  = initU32str();
     private var isNum:Bool = false;
@@ -289,7 +289,7 @@ public class Lexer{
     private var escNum:UInt8 = 0;
     private var cache16:String = "";
 
-    public func reset(){
+    protected func reset(){
         this.state = LexInputState.Initial;
         this.cache.clear()
         this.isNum = false;
@@ -321,11 +321,11 @@ public class Lexer{
         this.tks.add(v);
     }
 
-    public func getTokens():Array<Token>{
+    protected func getTokens():Array<Token>{
         return this.tks.toArray();
     }
 
-    public func pushChar(pos:UInt64,nowct:?Char32,nextct:?Char32/* 若为结尾则值为\0 */){
+    protected func pushChar(pos:UInt64,nowct:?Char32,nextct:?Char32/* 若为结尾则值为\0 */){
         if(nowct.isNone()){
             return
         }

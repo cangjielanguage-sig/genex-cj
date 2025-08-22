@@ -23,11 +23,11 @@
 package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 
-public class NodeLimit <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeLimit <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_LIMIT,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         var rtv:Int64 = -1;
         if(!this.lv.isNone()){
             rtv = this.lv.getOrThrow().execute(astp);
@@ -37,7 +37,7 @@ public class NodeLimit <: Expression{
         }
         return super.execute(astp);
     }
-    public var minLen:Int64 = 0;
-    public var maxLen:Int64 = 0;
-    public var lv:Option<Expression> = Option<Expression>.None;
+    protected var minLen:Int64 = 0;
+    protected var maxLen:Int64 = 0;
+    protected var lv:Option<Expression> = Option<Expression>.None;
 };

@@ -24,8 +24,8 @@ package genex.utile
 import std.math.{ floor }
 import std.collection.{ ArrayList }
 
-public class cBase64{
-    public static func encode(data:Array<Byte>):String{
+protected class cBase64{
+    protected static func encode(data:Array<Byte>):String{
         let dataByte:Int64 = data.size
         //编码表
         const encodTable:String = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -73,7 +73,7 @@ public class cBase64{
 
         return String(strEncode)
     } 
-    public static func decode(data:String):Array<Byte>{
+    protected static func decode(data:String):Array<Byte>{
         let dataByte:Int64 = data.size
         //解码表
         const decodeTable:VArray<UInt8,$123> = [

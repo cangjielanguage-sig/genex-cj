@@ -28,8 +28,8 @@ import genex.runtime.fun_mgr.{ FunMgr }
 import std.collection.{ HashMap,ArrayList }
 import genex.runtime.type_ptr.{ TypePtr }
 
-public class runtimeParam {
-    public init(funs:FunMgr,cmdr:CmdManager,seed:UInt32,MaxCharv:Char32){
+protected class runtimeParam {
+    protected init(funs:FunMgr,cmdr:CmdManager,seed:UInt32,MaxCharv:Char32){
         this.cmd = cmdr;
         this.m_funs = funs;
         this.random = RcgRandom(seed);
@@ -37,18 +37,18 @@ public class runtimeParam {
     }
 
     //指令集就是运行栈(固定的运行栈)
-    public let cmd:CmdManager;
-    public let m_funs:FunMgr;
-    public let jumpTable:HashMap<Int64,Int64> = HashMap<Int64,Int64>();
-    public var random:RcgRandom;
-    public var i:VMruntimeRANGE = 0;
-    public var m_fatalError:Bool = false;
-    public var MaxChar:Char32 = C_CHAR_MAX;
+    protected let cmd:CmdManager;
+    protected let m_funs:FunMgr;
+    protected let jumpTable:HashMap<Int64,Int64> = HashMap<Int64,Int64>();
+    protected var random:RcgRandom;
+    protected var i:VMruntimeRANGE = 0;
+    protected var m_fatalError:Bool = false;
+    protected var MaxChar:Char32 = C_CHAR_MAX;
 
-    public let stack:ArrayList<TypePtr> = ArrayList<TypePtr>();
+    protected let stack:ArrayList<TypePtr> = ArrayList<TypePtr>();
 
-    public let lstMergeStartIdx:ArrayList<Int64> = ArrayList<Int64>();
-    public func reset(){
+    protected let lstMergeStartIdx:ArrayList<Int64> = ArrayList<Int64>();
+    protected func reset(){
         this.i = 0;
         this.m_fatalError = false;
         this.random.reset();

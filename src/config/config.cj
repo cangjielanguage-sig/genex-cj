@@ -22,7 +22,7 @@
  */
 package genex.config
 
-public const C_CHAR_MAX:UInt32 = 0x10FFFF;
+protected const C_CHAR_MAX:UInt32 = 0x10FFFF;
 
 // 平台位数会影响支持的字节码类型，JS中位运算按照32bit范围进行
 // 此处配置64时，可以成功解析并运行64位字节码，但若字节码中数据超过32位范围，则会出现预期外的问题
@@ -33,4 +33,4 @@ public const C_CHAR_MAX:UInt32 = 0x10FFFF;
 //  compile-option = "--cfg \"PLATFORM_BIT=32\""
 // 支持的值包括 32 和 64
 
-public type VMruntimeRANGE = Int64
+protected type VMruntimeRANGE = Int64

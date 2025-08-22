@@ -24,6 +24,6 @@ package genex.runtime.execute
 import genex.runtime.param.{ runtimeParam }
 import genex.global.{ CmdBase,CmdJump }
 
-public func cmdJump(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdJump(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     return Int64((ncmd as CmdJump).getOrThrow().data)
 }

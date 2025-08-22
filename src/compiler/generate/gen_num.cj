@@ -25,6 +25,6 @@ import genex.compiler.parser_param.{ ASTParam }
 import genex.compiler.ast.{ Node,Expression,NodeType,NodeNum }
 import genex.utile.{ U32string }
 
-public func generateNum(astp:ASTParam,nd:Node,step:Int64){
+protected func generateNum(astp:ASTParam,nd:Node,step:Int64){
     //let nNode:NodeNum = (nd as NodeNum).getOrThrow();
 }

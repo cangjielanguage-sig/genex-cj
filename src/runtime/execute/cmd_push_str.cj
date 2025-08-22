@@ -25,7 +25,7 @@ import genex.runtime.param.{ runtimeParam }
 import genex.runtime.type_ptr.{ TypePtr,PType }
 import genex.global.{ CmdBase,CmdPushStr }
 
-public func cmdPushStr(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
+protected func cmdPushStr(rtPrm:runtimeParam,ncmd:CmdBase):Int64{
     rtPrm.stack.add(TypePtr(PType.P_U32string,(ncmd as CmdPushStr).getOrThrow().data));
     return 1;
 }

@@ -27,7 +27,7 @@ import genex.utile.{ U32string,TextRange }
 import genex.global.{ VM_CMD,CmdBase,CmdJump,CmdJpR}
 import std.collection.{ ArrayList }
 
-public func generateOr(astp:ASTParam,nd:Node,step:Int64){
+protected func generateOr(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeOr = (nd as NodeOr).getOrThrow();
 
     if(step == -2){

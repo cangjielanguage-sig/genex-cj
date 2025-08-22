@@ -23,11 +23,11 @@
 package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 
-public class NodeOr <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeOr <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_OR,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         var rtv:Int64 = -1;
         if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-2);}
         if(!this.lv.isNone()){
@@ -45,9 +45,9 @@ public class NodeOr <: Expression{
         }
         return super.execute(astp);
     }
-    public var lv:Option<Expression> = Option<Expression>.None;
-    public var rv:Option<Expression> = Option<Expression>.None;
+    protected var lv:Option<Expression> = Option<Expression>.None;
+    protected var rv:Option<Expression> = Option<Expression>.None;
     //-------- Generat e部分依赖
-    public var orFirstLen:Int64 = 0;
-    public var orSecondLen:Int64 = 0;
+    protected var orFirstLen:Int64 = 0;
+    protected var orSecondLen:Int64 = 0;
 };

@@ -27,7 +27,7 @@ import genex.utile.{ U32string }
 import genex.global.{ VM_CMD,CmdBase,CmdJump,CmdJpGN }
 import std.collection.{ ArrayList }
 
-public func generateBlr(astp:ASTParam,nd:Node,step:Int64){
+protected func generateBlr(astp:ASTParam,nd:Node,step:Int64){
     let nNode:NodeBLR = (nd as NodeBLR).getOrThrow();
 
     if(step == -1){

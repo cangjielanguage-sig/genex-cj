@@ -24,13 +24,13 @@ package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 import genex.utile.{ U32string,initU32str }
 
-public class NodeStr <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeStr <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_CSTR,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         //if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-1);}
         return super.execute(astp);
     }
-    public var value:U32string = initU32str()
+    protected var value:U32string = initU32str()
 };

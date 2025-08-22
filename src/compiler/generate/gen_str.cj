@@ -27,7 +27,7 @@ import genex.utile.{ U32string,TextRange }
 import genex.global.{ VM_CMD,CmdBase,CmdPushStr}
 import std.collection.{ ArrayList }
 
-public func generateStr(astp:ASTParam,nd:Node,step:Int64){
+protected func generateStr(astp:ASTParam,nd:Node,step:Int64){
     //let nNode:nodeStr = nd as nodeStr;
     //字符串入栈
     astp.cmdObj.append(CmdPushStr((nd as NodeStr).getOrThrow().value));

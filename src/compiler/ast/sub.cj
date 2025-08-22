@@ -24,11 +24,11 @@ package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 import genex.utile.{ TextRange }
 
-public class NodeSub <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeSub <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_SUB,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         //var rtv:Int64 = -1;
         // - 指令下的两个语句仅作为 - 生成依赖，不独自生成相关指令
         /*if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-2);}
@@ -47,8 +47,8 @@ public class NodeSub <: Expression{
         }*/
         return super.execute(astp);
     }
-    public var lv:Option<Expression> = Option<Expression>.None;
-    public var rv:Option<Expression> = Option<Expression>.None;
+    protected var lv:Option<Expression> = Option<Expression>.None;
+    protected var rv:Option<Expression> = Option<Expression>.None;
     //-------- Generat e部分依赖
-    public var mRtext:TextRange = TextRange([]);
+    protected var mRtext:TextRange = TextRange([]);
 };

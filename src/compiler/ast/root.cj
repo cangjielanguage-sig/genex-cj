@@ -24,11 +24,11 @@ package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 import std.collection.{ ArrayList }
 
-public class NodeRoot <: Expression{
-    public init(){
+protected class NodeRoot <: Expression{
+    protected init(){
         super(NodeType.NODE_ROOT,None,None);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         var rtv:Int64 = -1;
         //if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-1);}
         for (i in 0..this.mExpressions.size) { 
@@ -39,5 +39,5 @@ public class NodeRoot <: Expression{
         }
         return 1;/*Root节点没有对应的函数执行*/
     }
-    public let mExpressions:ArrayList<Expression> = ArrayList<Expression>();
+    protected let mExpressions:ArrayList<Expression> = ArrayList<Expression>();
 };

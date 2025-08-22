@@ -24,11 +24,11 @@ package genex.compiler.ast
 import genex.compiler.parser_param.{ ASTParam }
 import std.collection.{ ArrayList }
 
-public class NodeMLR <: Expression{
-    public init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
+protected class NodeMLR <: Expression{
+    protected init(sfn:Option<SemanticsFn>,gfn:Option<GenerateFn>){
         super(NodeType.NODE_MLR,sfn,gfn);
     }
-    public func execute(astp:ASTParam):Int64 {
+    protected func execute(astp:ASTParam):Int64 {
         var rtv:Int64 = -1;
         //if(!this.gfn.isNone()){this.gfn.getOrThrow()(astp,this,-1);}
         for (i in 0..this.mExpressions.size) { 
@@ -41,6 +41,6 @@ public class NodeMLR <: Expression{
         }
         return super.execute(astp);
     }
-    public var reversal:Bool = false;
-    public let mExpressions:ArrayList<Expression> = ArrayList<Expression>();
+    protected var reversal:Bool = false;
+    protected let mExpressions:ArrayList<Expression> = ArrayList<Expression>();
 };

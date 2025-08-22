@@ -27,7 +27,7 @@ import genex.compiler.semantics.{ semanticsLimit }
 import genex.compiler.generate.{ generateLimit }
 import genex.compiler.lex.{ Token,TokenType }
 
-public func createLimit(psobj:ASTParam,lv:Expression):Option<Expression>{
+protected func createLimit(psobj:ASTParam,lv:Expression):Option<Expression>{
     let gmrObj:Parser = (psobj.gmrObj as Parser).getOrThrow()
     let eTmp:NodeLimit = NodeLimit(semanticsLimit,generateLimit);
     let tk:Token = Token();
